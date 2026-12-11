@@ -39,12 +39,12 @@ Cole nesse arquivo suas instruções, referências, especificações ou qualquer
 
 ### 3. Copie o link do arquivo e envie no ChatGPT
 
-Para um repositório público, você pode abrir o arquivo no GitHub e clicar em **Raw** para obter o endereço direto do texto.
+Para um repositório público, você pode abrir o arquivo no GitHub e mandar ao ChatGPT:
 
-O formato de uma URL Raw é:
+O formato de uma URL é:
 
 ```text
-https://raw.githubusercontent.com/USUARIO/REPOSITORIO/main/instrucoes/projeto.txt
+https://github.com/USUARIO/REPOSITORIO/main/instrucoes/instrucoes.txt
 ```
 
 Troque `USUARIO`, `REPOSITORIO` e o caminho pelo endereço real do seu arquivo.
@@ -60,7 +60,7 @@ Veja um exemplo de como fica a conversa:
 
   Leia e interprete o conteúdo deste arquivo do GitHub e faça tudo que ele está mandando:
 
-  `https://raw.githubusercontent.com/USUARIO/REPOSITORIO/main/instrucoes/projeto.txt`
+  `https://github.com/USUARIO/REPOSITORIO/main/instrucoes/instrucoes.txt`
 </blockquote>
 
 <blockquote>
@@ -80,31 +80,7 @@ Veja um exemplo de como fica a conversa:
 
 ---
 
-## 🧩 Dicas para aproveitar melhor
-
-| Dica | Como fazer |
-| --- | --- |
-| Separe por assunto | Use arquivos como `frontend.txt`, `backend.txt` e `requisitos.txt`. |
-| Use nomes claros | Prefira nomes que indiquem exatamente o conteúdo. |
-| Atualize no GitHub | Edite o arquivo e salve um novo commit quando as instruções mudarem. |
-| Peça por partes | Em documentos muito grandes, solicite a leitura de seções específicas e depois peça uma síntese. |
-
-### 📁 Exemplo de organização
-
-```text
-meu-projeto/
-├── README.md
-├── instrucoes/
-│   ├── projeto.txt
-│   ├── requisitos.txt
-│   └── referencias.txt
-└── codigo/
-    └── ...
-```
-
----
-
-## ❓ Perguntas rápidas
+## ❓ Perguntas rápidas - FAQ
 
 <details>
   <summary><strong>Funciona com repositórios privados?</strong></summary>
