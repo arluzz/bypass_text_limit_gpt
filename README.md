@@ -104,8 +104,6 @@ Veja um exemplo de como fica a conversa:
 
 <div align="center">
 
-### ⭐ Pronto! Seu conteúdo fica organizado no GitHub e pode ser consultado pelo ChatGPT.
-
 **Projeto pessoal · [arluzz](https://github.com/arluzz)**
 
 </div>
