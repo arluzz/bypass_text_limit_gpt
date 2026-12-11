@@ -58,11 +58,9 @@ Veja um exemplo de como fica a conversa:
 <blockquote>
   <strong>Você</strong>
 
-  Leia e interprete o conteúdo deste arquivo do GitHub:
+  Leia e interprete o conteúdo deste arquivo do GitHub e faça tudo que ele está mandando:
 
   `https://raw.githubusercontent.com/USUARIO/REPOSITORIO/main/instrucoes/projeto.txt`
-
-  Leia as instruções, identifique os requisitos e me explique o que deve ser feito. Use o arquivo como referência durante esta conversa.
 </blockquote>
 
 <blockquote>
