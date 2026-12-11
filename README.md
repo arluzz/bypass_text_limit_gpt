@@ -97,7 +97,7 @@ Veja um exemplo de como fica a conversa:
 <details>
   <summary><strong>Isso remove todos os limites do ChatGPT?</strong></summary>
 
-  Não. Mas o método facilita o uso de materiais externos e burla a necessidade de colar textos pequenos por limitação, ele aumenta a janela de contexto, de leitura e processamento. Para materiais muito extensos, recomendado trabalhar por partes.
+  Não. Mas o método facilita o uso de materiais externos e burla a necessidade de colar textos pequenos por limitação e o limite de arquivos, ele também aumenta a janela de contexto, de leitura e processamento. Para materiais muito extensos, recomendado trabalhar por partes.
 </details>
 
 ---
