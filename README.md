@@ -27,8 +27,6 @@
 
 Na área de **Apps / Conectores** do ChatGPT, encontre o GitHub, conecte sua conta e autorize o acesso ao repositório que deseja utilizar.
 
-> 🔒 **Atenção:** dê acesso somente aos repositórios necessários. Um repositório privado pode continuar privado; a integração precisa estar autorizada a acessá-lo.
-
 ### 2. Crie um arquivo com seu conteúdo
 
 No GitHub, abra ou crie um repositório. Clique em **Add file → Create new file** e crie, por exemplo:
