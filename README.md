@@ -66,7 +66,7 @@ Veja um exemplo de como fica a conversa:
 <blockquote>
   <strong>ChatGPT</strong>
 
-  Vou consultar o arquivo indicado, analisar o conteúdo e organizar os requisitos para trabalharmos no projeto.
+  Vou consultar o arquivo indicado, analisar o conteúdo e iniciar o trabalho
 
   **Análise do arquivo:**
   - Identificação do objetivo principal;
@@ -75,11 +75,6 @@ Veja um exemplo de como fica a conversa:
   - Próximas etapas sugeridas.
 </blockquote>
 
-<blockquote>
-  <strong>Você</strong>
-
-  Agora siga as instruções do arquivo e vamos desenvolver o projeto por etapas. Consulte o documento novamente sempre que precisar confirmar algum detalhe.
-</blockquote>
 
 <sub>Exemplo ilustrativo de conversa. A leitura depende de o ChatGPT conseguir acessar o link ou o repositório pela integração conectada.</sub>
 
@@ -126,7 +121,7 @@ meu-projeto/
 <details>
   <summary><strong>Isso remove todos os limites do ChatGPT?</strong></summary>
 
-  Não. O método facilita o uso de materiais externos e reduz a necessidade de colar textos enormes diretamente na mensagem, mas não aumenta a janela de contexto nem elimina os limites de acesso, leitura ou processamento. Para materiais muito extensos, trabalhe por partes.
+  Não. Mas o método facilita o uso de materiais externos e burla a necessidade de colar textos pequenos por limitação, ele aumenta a janela de contexto, de leitura e processamento. Para materiais muito extensos, recomendado trabalhar por partes.
 </details>
 
 ---
