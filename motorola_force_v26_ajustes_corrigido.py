@@ -1977,7 +1977,7 @@ function resetPhotoMotion(){
  main.style.opacity='1';next.style.opacity='0';
  next.removeAttribute('src');delete next.dataset.photoIndex;
  requestAnimationFrame(function(){
-  main.style.transition='';next.style.transition='';photoAnimating=false;
+  main.style.transition='';next.style.transition='';photoAnimating=false;flushQueuedPhotoSwipe();
  });
 }
 function finishPhotoTransition(targetIndex,direction,width,token){
@@ -1999,7 +1999,7 @@ function finishPhotoTransition(targetIndex,direction,width,token){
  requestAnimationFrame(function(){requestAnimationFrame(function(){
   if(token!==undefined&&token!==photoMotionToken)return;
   if(viewer&&!viewer.hidden){main.style.transition='';next.style.transition='';}
-  photoAnimating=false;primePhotoNeighbors(targetIndex);
+  photoAnimating=false;primePhotoNeighbors(targetIndex);flushQueuedPhotoSwipe();
  });});
 }
 function completePhotoSlide(targetIndex,direction,width){
@@ -2049,6 +2049,13 @@ function showPhoto(index,dir){
  img.onerror=function(){if(requestId===photoViewerRequest&&photosViewerIndex===index)showToast('Não foi possível carregar esta foto');};
  if(img.complete&&img.naturalWidth>0)revealPhoto();
  requestAnimationFrame(function(){if(requestId===photoViewerRequest&&!viewer.hidden){img.style.transition='';next.style.transition='';}});
+}
+function flushQueuedPhotoSwipe(){
+ if(photoAnimating||!photoQueuedSwipeDirection||photosViewerIndex<0)return;
+ var direction=photoQueuedSwipeDirection;photoQueuedSwipeDirection=0;
+ requestAnimationFrame(function(){
+  if(!photoAnimating&&photosViewerIndex>=0)movePhoto(direction);
+ });
 }
 function movePhoto(dir){
  if(photosViewerIndex<0||!photoLibrary.length||photoAnimating)return;
@@ -2114,7 +2121,7 @@ photosPicker.addEventListener('change',function(){
    durante o arrasto; ao soltar, anima apenas o trecho restante do movimento. */
 var photoAnimating=false,photoMotionToken=0,photoViewerRequest=0;
 /* Pequena proteção contra toques duplicados; a animação ativa já bloqueia gestos sobrepostos. */
-var PHOTO_SWIPE_COOLDOWN_MS=80,photoLastSwipeAt=0;
+var PHOTO_SWIPE_COOLDOWN_MS=0,photoLastSwipeAt=0,photoQueuedSwipeDirection=0;
 var photoPreloadCache=Object.create(null);
 function preloadPhoto(index){
  var photo=photoLibrary[index];
@@ -2209,14 +2216,14 @@ function renderPhotoDrag(g){
 }
 $overlay.addEventListener('pointerdown',function(e){
  var viewer=e.target.closest('#photosViewer');
- if(!viewer||viewer.hidden||photoAnimating||e.target.closest('.photos-viewer-bar,.photos-viewer-actions'))return;
- /* Evita somente gestos duplicados; não adiciona uma pausa perceptível após a troca. */
+ if(!viewer||viewer.hidden||e.target.closest('.photos-viewer-bar,.photos-viewer-actions'))return;
+ /* O gesto pode começar durante a transição atual; nesse caso ele será enfileirado. */
  if(Date.now()-photoLastSwipeAt<PHOTO_SWIPE_COOLDOWN_MS)return;
  if(e.pointerType==='mouse'&&e.button!==0)return;
  var indices=photoIndicesForCurrentView(),pos=indices.indexOf(photosViewerIndex);
  if(pos<0)return;
  var width=photoStageWidth();
- photoSwipe={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,startedAt:Date.now(),horizontal:false,cancelled:false,indices:indices,pos:pos,target:-1,readyTarget:-1,loadingTarget:-1,width:width,viewer:viewer};
+ photoSwipe={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,startedAt:Date.now(),horizontal:false,cancelled:false,queuedWhileAnimating:photoAnimating,indices:indices,pos:pos,target:-1,readyTarget:-1,loadingTarget:-1,width:width,viewer:viewer};
  if(pos>0)preloadPhoto(indices[pos-1]);
  if(pos<indices.length-1)preloadPhoto(indices[pos+1]);
  try{viewer.setPointerCapture(e.pointerId);}catch(_){ }
@@ -2231,6 +2238,8 @@ $overlay.addEventListener('pointermove',function(e){
  }
  if(g.cancelled)return;
  e.preventDefault();
+ /* Durante outra animação, apenas registra o arrasto: não disputa as duas camadas. */
+ if(g.queuedWhileAnimating)return;
  var main=$('#photosViewerImage'),next=$('#photosViewerNextImage');
  if(main)main.style.transition='none';
  if(next)next.style.transition='none';
@@ -2243,6 +2252,16 @@ function finishPhotoPointer(e,cancelled){
  var main=$('#photosViewerImage'),next=$('#photosViewerNextImage'),viewer=$('#photosViewer');
  if(!main||!next||!viewer||viewer.hidden)return;
  var direction=g.dx<0?1:-1,threshold=Math.max(68,g.width*.20);
+ /* Um gesto iniciado durante a animação é guardado e executado quando a camada liberar. */
+ if(g.queuedWhileAnimating){
+  var queuedCommit=!cancelled&&!g.cancelled&&Math.abs(g.dx)>=threshold;
+  if(queuedCommit){
+   photoLastSwipeAt=Date.now();
+   if(photoAnimating)photoQueuedSwipeDirection=direction;
+   else movePhoto(direction);
+  }
+  return;
+ }
  /* Exige um arrasto intencional; velocidade alta sozinha não troca a imagem. */
  var commit=!cancelled&&!g.cancelled&&g.target>=0&&Math.abs(g.dx)>=threshold;
  var token=++photoMotionToken;
