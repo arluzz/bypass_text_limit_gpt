@@ -1948,8 +1948,8 @@ function setPhotoOffset(img,x){
  if(img)img.style.setProperty('transform','translate3d('+x+'px,0,0)','important');
 }
 function photoTransitionStyle(){
- /* Finalização mais lenta para a troca não parecer um avanço instantâneo. */
- return 'transform 390ms cubic-bezier(.18,.72,.22,1), opacity 280ms ease-out';
+ /* Troca mais ágil, mantendo uma curva suave e sem corte brusco. */
+ return 'transform 280ms cubic-bezier(.18,.72,.22,1), opacity 190ms ease-out';
 }
 function clearPhotoAnimationTimer(){
  if(photoAnimationTimer){clearTimeout(photoAnimationTimer);photoAnimationTimer=null;}
@@ -1965,7 +1965,7 @@ function waitForPhotoMotion(element,callback){
  function onEnd(e){if(e.target===element&&e.propertyName==='transform')finish();}
  if(element)element.addEventListener('transitionend',onEnd);
  /* Fallback para navegadores que não disparam transitionend em imagens ocultas. */
- photoAnimationTimer=setTimeout(finish,490);
+ photoAnimationTimer=setTimeout(finish,380);
 }
 function resetPhotoMotion(){
  var main=$('#photosViewerImage'),next=$('#photosViewerNextImage'),viewer=$('#photosViewer');
@@ -2113,8 +2113,8 @@ photosPicker.addEventListener('change',function(){
 /* Navegação por gesto no Fotos: a camada recebida acompanha o dedo sem transições
    durante o arrasto; ao soltar, anima apenas o trecho restante do movimento. */
 var photoAnimating=false,photoMotionToken=0,photoViewerRequest=0;
-/* Intervalo mínimo entre gestos concluídos para evitar passar várias fotos em sequência. */
-var PHOTO_SWIPE_COOLDOWN_MS=700,photoLastSwipeAt=0;
+/* Pequena proteção contra toques duplicados; a animação ativa já bloqueia gestos sobrepostos. */
+var PHOTO_SWIPE_COOLDOWN_MS=80,photoLastSwipeAt=0;
 var photoPreloadCache=Object.create(null);
 function preloadPhoto(index){
  var photo=photoLibrary[index];
@@ -2210,7 +2210,7 @@ function renderPhotoDrag(g){
 $overlay.addEventListener('pointerdown',function(e){
  var viewer=e.target.closest('#photosViewer');
  if(!viewer||viewer.hidden||photoAnimating||e.target.closest('.photos-viewer-bar,.photos-viewer-actions'))return;
- /* Depois de trocar uma foto, aguarda um instante antes de aceitar outro arrasto. */
+ /* Evita somente gestos duplicados; não adiciona uma pausa perceptível após a troca. */
  if(Date.now()-photoLastSwipeAt<PHOTO_SWIPE_COOLDOWN_MS)return;
  if(e.pointerType==='mouse'&&e.button!==0)return;
  var indices=photoIndicesForCurrentView(),pos=indices.indexOf(photosViewerIndex);
