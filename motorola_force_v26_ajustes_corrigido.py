@@ -2550,7 +2550,7 @@ function closePhotoViewer(animateBack){
   viewer._photoCloseFlight=null;viewer._photoCloseAnimation=null;
  }
  if(viewer&&viewer._photoCloseTimer){clearTimeout(viewer._photoCloseTimer);viewer._photoCloseTimer=null;}
- photoViewerRequest++;photoMotionToken++;photoSwipe=null;photoAnimating=false;clearPhotoAnimationTimer();
+ photoViewerRequest++;photoMotionToken++;photoSwipe=null;photoQueuedSwipeDirection=0;photoAnimating=false;clearPhotoAnimationTimer();
 
  function finishClose(){
   if(viewer){
