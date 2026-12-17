@@ -1840,7 +1840,7 @@ function showAppLaunch(id){
   },220);
  },360);
 }
-function closeApp(){if(!S.open)return;if(S.open==='photos')closePhotoViewer();if(stopwatch.clockInterval){clearInterval(stopwatch.clockInterval);stopwatch.clockInterval=null;}S.open=null;S.noteEditor=false;$overlay.classList.remove('show');$home.classList.remove('hidden');setTimeout(function(){if(!S.open)$overlay.innerHTML=''},230)}
+function closeApp(){if(!S.open)return;if(S.open==='photos')closePhotoViewer(false);if(stopwatch.clockInterval){clearInterval(stopwatch.clockInterval);stopwatch.clockInterval=null;}S.open=null;S.noteEditor=false;$overlay.classList.remove('show');$home.classList.remove('hidden');setTimeout(function(){if(!S.open)$overlay.innerHTML=''},230)}
 function renderGeneric(id){var a=APPS[id];$overlay.innerHTML='<div class="generic-app"><div class="generic-toolbar"><button data-action="close" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span>'+esc(a[0])+'</span></div><div class="generic-center'+(id==='brave'?' generic-center--brave':'')+'">'+iconHTML(id)+'<strong>'+esc(a[0])+'</strong></div></div>'}
 function photosSvg(name){
  var paths={share:'<path d="M12 16V4m-5 5 5-5 5 5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',cloud:'<path d="M7 18a4 4 0 1 1 .7-7.94A5.5 5.5 0 0 1 18.5 11a3.5 3.5 0 0 1-.5 7H7z"/><path d="M12 10v7m-3-3 3 3 3-3"/>',edit:'<path d="m4 16.5-.8 3.3 3.3-.8L19 6.5 16.5 4 4 16.5zM14.8 5.7l3.5 3.5"/>',add:'<path d="M12 5v14M5 12h14"/>',plus:'<path d="M12 5v14M5 12h14"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/>',trash:'<path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/>',phone:'<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 5h4M10 18h4"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>',create:'<path d="m4 20 4.2-1 10.9-10.9a2.1 2.1 0 0 0-3-3L5.2 16zM14.8 6.2l3 3"/>',album:'<path d="M4 19V5m5 14V9m5 10V3m5 16v-7"/>',photo:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m5 17 5-5 3 3 2-2 4 4"/>'};
@@ -2515,13 +2515,97 @@ function addStopwatchLap(){if(!stopwatch.running)return;var total=stopwatchElaps
 function resetStopwatch(){if(stopwatch.running)return;stopwatch.elapsed=0;stopwatch.startedAt=0;stopwatch.laps=[];stopwatch.pauses=0;if(stopwatch.interval){clearInterval(stopwatch.interval);stopwatch.interval=null}renderStopwatch();}
 function changeClockTab(tab){if(['alarm','clock','stopwatch'].indexOf(tab)<0)return;stopwatch.tab=tab;renderStopwatch();if(tab==='clock'){var update=function(){var t=$('#clockPanelTime'),d=$('#clockPanelDate');if(t&&d){var n=new Date();t.textContent=n.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});d.textContent=n.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}};update();if(stopwatch.clockInterval)clearInterval(stopwatch.clockInterval);stopwatch.clockInterval=setInterval(update,1000)}else if(stopwatch.clockInterval){clearInterval(stopwatch.clockInterval);stopwatch.clockInterval=null}}
 
-function closePhotoViewer(){
- photoViewerRequest++;photoMotionToken++;photoSwipe=null;photoAnimating=false;clearPhotoAnimationTimer();
+function closePhotoViewer(animateBack){
  var viewer=$('#photosViewer'),main=$('#photosViewerImage'),next=$('#photosViewerNextImage');
- if(viewer)viewer.hidden=true;
- if(main){main.onload=null;main.onerror=null;}
- if(next){next.removeAttribute('src');delete next.dataset.photoIndex;}
- photosViewerIndex=-1;
+
+ /* Cancela com segurança uma animação anterior, caso o app seja fechado
+    ou a navegação seja interrompida antes do término. */
+ if(viewer&&viewer._photoCloseFlight){
+  var oldFlight=viewer._photoCloseFlight;
+  var oldAnimation=viewer._photoCloseAnimation;
+  if(oldAnimation){
+   oldAnimation.onfinish=null;oldAnimation.oncancel=null;
+   try{oldAnimation.cancel()}catch(e){}
+  }
+  if(oldFlight.parentNode)oldFlight.remove();
+  viewer._photoCloseFlight=null;viewer._photoCloseAnimation=null;
+ }
+ if(viewer&&viewer._photoCloseTimer){clearTimeout(viewer._photoCloseTimer);viewer._photoCloseTimer=null;}
+ photoViewerRequest++;photoMotionToken++;photoSwipe=null;photoAnimating=false;clearPhotoAnimationTimer();
+
+ function finishClose(){
+  if(viewer){
+   viewer.hidden=true;
+   viewer.style.removeProperty('transition');
+   viewer.style.removeProperty('opacity');
+   viewer.style.removeProperty('pointer-events');
+   delete viewer.dataset.photoClosing;
+   viewer._photoCloseFlight=null;viewer._photoCloseAnimation=null;viewer._photoCloseTimer=null;
+  }
+  if(main){main.onload=null;main.onerror=null;}
+  if(next){next.removeAttribute('src');delete next.dataset.photoIndex;}
+  photosViewerIndex=-1;photoAnimating=false;
+ }
+
+ /* O botão Voltar anima a foto até sua miniatura real na grade.
+    Ao fechar o aplicativo inteiro, animateBack=false mantém a saída imediata. */
+ if(animateBack!==false&&viewer&&!viewer.hidden&&main&&main.complete&&main.naturalWidth>0){
+  var index=photosViewerIndex;
+  var thumbnail=$overlay.querySelector('.photo-tile[data-photo-index="'+index+'"] .photos-album-cover img');
+  var box=main.getBoundingClientRect(),target=thumbnail&&thumbnail.getBoundingClientRect();
+  if(thumbnail&&target&&box.width>0&&box.height>0&&target.width>0&&target.height>0&&
+     target.bottom>0&&target.right>0&&target.top<window.innerHeight&&target.left<window.innerWidth){
+   /* Calcula o retângulo da fotografia em si (object-fit:contain), não o palco
+      inteiro, para o movimento começar exatamente na imagem exibida. */
+   var fit=Math.min(box.width/main.naturalWidth,box.height/main.naturalHeight);
+   var startWidth=main.naturalWidth*fit,startHeight=main.naturalHeight*fit;
+   var startLeft=box.left+(box.width-startWidth)/2;
+   var startTop=box.top+(box.height-startHeight)/2;
+   var flight=document.createElement('div'),image=document.createElement('img');
+   flight.setAttribute('aria-hidden','true');
+   flight.style.cssText='position:fixed!important;left:'+startLeft+'px!important;top:'+startTop+'px!important;width:'+startWidth+'px!important;height:'+startHeight+'px!important;z-index:2147483647!important;overflow:hidden!important;pointer-events:none!important;transform-origin:top left!important;border-radius:0!important;margin:0!important;';
+   image.src=main.currentSrc||main.src;
+   image.alt='';image.draggable=false;
+   image.style.cssText='display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;margin:0!important;border:0!important;pointer-events:none!important;';
+   flight.appendChild(image);document.body.appendChild(flight);
+   viewer._photoCloseFlight=flight;viewer.dataset.photoClosing='1';photoAnimating=true;
+   viewer.style.setProperty('transition','opacity 300ms cubic-bezier(.2,.8,.2,1)','important');
+   viewer.style.setProperty('opacity','1','important');
+   viewer.style.setProperty('pointer-events','none','important');
+
+   var dx=target.left-startLeft,dy=target.top-startTop;
+   var sx=target.width/startWidth,sy=target.height/startHeight;
+   var animationDone=false;
+   function endFlight(){
+    if(animationDone)return;animationDone=true;
+    if(viewer._photoCloseTimer){clearTimeout(viewer._photoCloseTimer);viewer._photoCloseTimer=null;}
+    if(flight.parentNode)flight.remove();
+    finishClose();
+   }
+   requestAnimationFrame(function(){
+    if(viewer.hidden||viewer._photoCloseFlight!==flight){endFlight();return;}
+    viewer.style.setProperty('opacity','0','important');
+    if(typeof flight.animate==='function'){
+     var animation=flight.animate([
+      {transform:'translate3d(0,0,0) scale(1,1)',borderRadius:'0px',opacity:1},
+      {transform:'translate3d('+dx+'px,'+dy+'px,0) scale('+sx+','+sy+')',borderRadius:'3px',opacity:.9}
+     ],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+     viewer._photoCloseAnimation=animation;
+     animation.onfinish=endFlight;
+     animation.oncancel=function(){if(!animationDone)endFlight();};
+    }else{
+     flight.style.transition='transform 300ms cubic-bezier(.2,.8,.2,1),border-radius 300ms ease,opacity 300ms ease';
+     requestAnimationFrame(function(){
+      flight.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+sx+','+sy+')';
+      flight.style.borderRadius='3px';flight.style.opacity='.9';
+     });
+    }
+   });
+   viewer._photoCloseTimer=setTimeout(endFlight,380);
+   return;
+  }
+ }
+ finishClose();
 }
 
 $overlay.addEventListener('click',function(e){
