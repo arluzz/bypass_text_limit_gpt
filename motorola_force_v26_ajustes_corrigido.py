@@ -145,7 +145,7 @@ def manifest():
 
 
 SW_JS = r"""
-const CACHE_NAME = 'dfb-v31-settings-icon-offline';
+const CACHE_NAME = 'dfb-v32-settings-icon-offline';
 const NOTES_LOGO_URL = 'https://play-lh.googleusercontent.com/VUmyYmxyoYYx8UFXOre1d-9__jMcf66yVKUInCw2Mfj2JJ9H_urA92Ga57Tu6J9ikCBG1kFlNX1vmo2HNOwUWg';
 const SETTINGS_ICON_URL = 'https://user.uploads.dev/file/aa159e4552c7eedf02632aeb193cd81c.png';
 const REMOTE_ASSET_URLS = [NOTES_LOGO_URL, SETTINGS_ICON_URL];
@@ -1623,30 +1623,14 @@ var ICONS={
 ICONS.claude=svg('#D97757','<path d="M14.1432 24.1335 L28.2954 32.0748 L28.5324 32.7669 L28.2954 33.1494 L27.6033 33.1494 L25.2354 33.2952 L17.1486 33.5139 L10.1361 33.8052 L3.3423 34.1694 L1.6302 34.5339 L0.0273 36.6465 L0.1911 37.7031 L1.6302 38.6685 L3.6882 38.4861 L8.2419 38.1765 L15.072 37.7031 L20.0262 37.4115 L27.3666 36.6465 L28.5324 36.6465 L28.6962 37.1202 L28.2954 37.4115 L27.9858 37.7031 L20.919 42.4932 L13.269 47.5569 L9.2622 50.4711 L7.0947 51.9465 L6.0018 53.3307 L5.5284 56.3541 L7.4955 58.5216 L10.1364 58.3395 L10.8102 58.1574 L13.4877 56.0994 L19.2069 51.6732 L26.6748 46.1724 L27.7677 45.2619 L28.2048 45.5715 L28.2594 45.7899 L27.7674 46.6098 L23.7057 53.9499 L19.3707 61.4178 L17.4402 64.5138 L16.9302 66.372 C16.7481 67.137 16.6206 67.7742 16.6206 68.5575 L18.861 71.5995 L20.0991 72 L23.0862 71.5992 L24.3432 70.5066 L26.2008 66.2625 L29.2062 59.5779 L33.8691 50.4891 L35.235 47.7936 L35.9637 45.2982 L36.2367 44.5332 L36.7104 44.5332 L36.7104 44.9703 L37.0929 50.0883 L37.8033 56.3724 L38.4954 64.4595 L38.7321 66.7362 L39.8613 69.4683 L42.1017 70.9437 L43.8501 70.1058 L45.2892 68.0478 L45.0888 66.7179 L44.2329 61.1628 L42.5571 52.4565 L41.4642 46.6278 L42.1017 46.6278 L42.8304 47.3565 L45.7809 51.2724 L50.7351 57.4653 L52.9209 59.9241 L55.4709 62.6379 L57.1101 63.9312 L60.2064 63.9312 L62.4834 60.5433 L61.4634 57.0462 L58.2759 53.0028 L55.6347 49.5786 L51.8463 44.4786 L49.4784 40.3986 L49.6971 40.0707 L50.2617 40.1256 L58.8222 41.9466 L63.4485 42.7848 L68.9673 43.7319 L71.4627 42.5661 L71.7357 41.3823 L70.7523 38.9598 L64.8513 37.5027 L57.9297 36.1185 L47.6205 33.6777 L47.493 33.5865 L47.6388 33.4044 L52.2834 32.9673 L54.2688 32.8581 L59.1318 32.8581 L68.1843 32.184 L70.5519 30.618 L71.9727 28.7052 L71.7357 27.2481 L68.0931 25.3902 L63.1752 26.556 L51.7002 29.2881 L47.7663 30.2718 L47.2197 30.2718 L47.2197 29.9439 L50.4984 26.7381 L56.5089 21.3105 L64.0314 14.3163 L64.4139 12.5859 L63.4485 11.2197 L62.4285 11.3655 L55.8168 16.338 L53.2668 18.5784 L47.493 23.4414 L47.1105 23.4414 L47.1105 22.9314 L48.4401 20.9826 L55.4709 10.4184 L55.8351 7.1763 L55.3251 6.12 L53.5038 5.4825 L51.5001 5.8467 L47.3838 11.6205 L43.14 18.123 L39.7158 23.9514 L39.2967 23.7144 L37.2747 1.9488 L36.3279 0.8379 L34.1421 0 L32.3208 1.3842 L31.3554 3.6246 L32.3208 8.0505 L33.4866 13.8243 L34.4337 18.4143 L35.2896 24.1155 L35.7996 26.0097 L35.7633 26.1372 L35.3442 26.0826 L31.0458 20.181 L24.507 11.3472 L19.3341 5.8104 L18.0957 5.3184 L15.9465 6.4296 L16.1466 8.415 L17.349 10.1817 L24.507 19.2888 L28.8237 24.9348 L31.6107 28.1952 L31.5921 28.6689 L31.4283 28.6689 L12.4128 16.3197 L9.0249 15.8826 L7.5678 17.2488 L7.7502 19.4889 L8.4423 20.2176 L14.1615 24.1518 Z" transform="translate(15 15)" fill="#FAF9F5"/>');
 
 var NOTES_LOGO_URL='https://play-lh.googleusercontent.com/VUmyYmxyoYYx8UFXOre1d-9__jMcf66yVKUInCw2Mfj2JJ9H_urA92Ga57Tu6J9ikCBG1kFlNX1vmo2HNOwUWg';
-var SETTINGS_ICON_URL='https://raw.githubusercontent.com/arluzz/bypass_text_limit_gpt/main/Gemini_Generated_Image_c908d50780c9d9b5.jpeg';
+var SETTINGS_ICON_URL='https://user.uploads.dev/file/aa159e4552c7eedf02632aeb193cd81c.png';
 ICONS.notes='<img class="notes-app-logo" src="'+NOTES_LOGO_URL+'" alt="" draggable="false">';
-/* Usa exatamente o JPEG do repositório para o app Ajustes, sem sobrepor o SVG anterior. */
+/* Usa a imagem PNG exata fornecida para o app Ajustes. */
 ICONS.settings='<img class="settings-app-logo" src="'+SETTINGS_ICON_URL+'" alt="" draggable="false">';
-/* Ícone local de Ajustes: SVG vetorial, sem depender da imagem JPEG externa. */
-ICONS.settings = svg('#303a4b',
- '<g transform="translate(50 50)" fill="#e8edf3">'+
- '<rect x="-7" y="-46" width="14" height="26" rx="4"/>'+
- '<rect x="-7" y="-46" width="14" height="26" rx="4" transform="rotate(45)"/>'+
- '<rect x="-7" y="-46" width="14" height="26" rx="4" transform="rotate(90)"/>'+
- '<rect x="-7" y="-46" width="14" height="26" rx="4" transform="rotate(135)"/>'+
- '<rect x="-7" y="-46" width="14" height="26" rx="4" transform="rotate(180)"/>'+
- '<rect x="-7" y="-46" width="14" height="26" rx="4" transform="rotate(225)"/>'+
- '<rect x="-7" y="-46" width="14" height="26" rx="4" transform="rotate(270)"/>'+
- '<rect x="-7" y="-46" width="14" height="26" rx="4" transform="rotate(315)"/>'+
- '</g>'+
- '<circle cx="50" cy="50" r="31" fill="#e8edf3"/>'+
- '<circle cx="50" cy="50" r="14" fill="#303a4b" stroke="#f7f8fb" stroke-width="3"/>'+
- '<circle cx="50" cy="50" r="5" fill="#aeb8c8"/>'
-).replace('<svg ', '<svg class="settings-app-logo" ');
 function cacheRemoteAppImages(){
  try{
   if(!('caches' in window))return;
-  caches.open('dfb-v31-settings-icon-offline').then(function(cache){
+  caches.open('dfb-v32-settings-icon-offline').then(function(cache){
    return Promise.all([NOTES_LOGO_URL,SETTINGS_ICON_URL].map(function(assetUrl){
     return cache.match(assetUrl).then(function(found){
      if(found)return;
