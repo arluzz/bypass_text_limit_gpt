@@ -145,7 +145,7 @@ def manifest():
 
 
 SW_JS = r"""
-const CACHE_NAME = 'dfb-v35-files-icon-scale';
+const CACHE_NAME = 'dfb-v36-photos-fast-swipe';
 const NOTES_LOGO_URL = 'https://play-lh.googleusercontent.com/VUmyYmxyoYYx8UFXOre1d-9__jMcf66yVKUInCw2Mfj2JJ9H_urA92Ga57Tu6J9ikCBG1kFlNX1vmo2HNOwUWg';
 const SETTINGS_ICON_URL = 'https://user.uploads.dev/file/aa159e4552c7eedf02632aeb193cd81c.png';
 const FILES_ICON_URL = 'https://user.uploads.dev/file/3649ea191a08df63364bd36607ac7672.png';
@@ -1639,7 +1639,7 @@ ICONS.files='<img class="files-app-logo" src="'+FILES_ICON_URL+'" alt="" draggab
 function cacheRemoteAppImages(){
  try{
   if(!('caches' in window))return;
-  caches.open('dfb-v35-files-icon-scale').then(function(cache){
+  caches.open('dfb-v36-photos-fast-swipe').then(function(cache){
    return Promise.all([NOTES_LOGO_URL,SETTINGS_ICON_URL,FILES_ICON_URL].map(function(assetUrl){
     return cache.match(assetUrl).then(function(found){
      if(found)return;
@@ -1948,8 +1948,8 @@ function setPhotoOffset(img,x){
  if(img)img.style.setProperty('transform','translate3d('+x+'px,0,0)','important');
 }
 function photoTransitionStyle(){
- /* Finalização mais lenta para a troca não parecer um avanço instantâneo. */
- return 'transform 390ms cubic-bezier(.18,.72,.22,1), opacity 280ms ease-out';
+ /* Troca rápida, mantendo uma transição suave sem bloquear o próximo gesto por muito tempo. */
+ return 'transform 170ms cubic-bezier(.2,.75,.25,1), opacity 140ms ease-out';
 }
 function clearPhotoAnimationTimer(){
  if(photoAnimationTimer){clearTimeout(photoAnimationTimer);photoAnimationTimer=null;}
@@ -1965,7 +1965,7 @@ function waitForPhotoMotion(element,callback){
  function onEnd(e){if(e.target===element&&e.propertyName==='transform')finish();}
  if(element)element.addEventListener('transitionend',onEnd);
  /* Fallback para navegadores que não disparam transitionend em imagens ocultas. */
- photoAnimationTimer=setTimeout(finish,490);
+ photoAnimationTimer=setTimeout(finish,240);
 }
 function resetPhotoMotion(){
  var main=$('#photosViewerImage'),next=$('#photosViewerNextImage'),viewer=$('#photosViewer');
@@ -2113,8 +2113,7 @@ photosPicker.addEventListener('change',function(){
 /* Navegação por gesto no Fotos: a camada recebida acompanha o dedo sem transições
    durante o arrasto; ao soltar, anima apenas o trecho restante do movimento. */
 var photoAnimating=false,photoMotionToken=0,photoViewerRequest=0;
-/* Intervalo mínimo entre gestos concluídos para evitar passar várias fotos em sequência. */
-var PHOTO_SWIPE_COOLDOWN_MS=700,photoLastSwipeAt=0;
+/* Não há intervalo artificial entre gestos: a próxima foto pode ser arrastada assim que a transição rápida termina. */
 var photoPreloadCache=Object.create(null);
 function preloadPhoto(index){
  var photo=photoLibrary[index];
@@ -2210,8 +2209,6 @@ function renderPhotoDrag(g){
 $overlay.addEventListener('pointerdown',function(e){
  var viewer=e.target.closest('#photosViewer');
  if(!viewer||viewer.hidden||photoAnimating||e.target.closest('.photos-viewer-bar,.photos-viewer-actions'))return;
- /* Depois de trocar uma foto, aguarda um instante antes de aceitar outro arrasto. */
- if(Date.now()-photoLastSwipeAt<PHOTO_SWIPE_COOLDOWN_MS)return;
  if(e.pointerType==='mouse'&&e.button!==0)return;
  var indices=photoIndicesForCurrentView(),pos=indices.indexOf(photosViewerIndex);
  if(pos<0)return;
@@ -2249,7 +2246,6 @@ function finishPhotoPointer(e,cancelled){
  photoAnimating=true;
  main.style.transition='none';next.style.transition='none';
  if(commit){
-  photoLastSwipeAt=Date.now();
   prepareViewerNextPhoto(g.target).then(function(ok){
    if(token!==photoMotionToken)return;
    if(!ok||viewer.hidden){resetPhotoMotion();return;}
