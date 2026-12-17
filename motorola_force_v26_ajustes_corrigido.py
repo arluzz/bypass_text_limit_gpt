@@ -1949,7 +1949,7 @@ function setPhotoOffset(img,x){
 }
 function photoTransitionStyle(){
  /* Troca mais ágil, mantendo uma curva suave e sem corte brusco. */
- return 'transform 280ms cubic-bezier(.18,.72,.22,1), opacity 190ms ease-out';
+ return 'transform 450ms cubic-bezier(.18,.72,.22,1), opacity 280ms ease-out';
 }
 function clearPhotoAnimationTimer(){
  if(photoAnimationTimer){clearTimeout(photoAnimationTimer);photoAnimationTimer=null;}
@@ -1965,7 +1965,7 @@ function waitForPhotoMotion(element,callback){
  function onEnd(e){if(e.target===element&&e.propertyName==='transform')finish();}
  if(element)element.addEventListener('transitionend',onEnd);
  /* Fallback para navegadores que não disparam transitionend em imagens ocultas. */
- photoAnimationTimer=setTimeout(finish,380);
+ photoAnimationTimer=setTimeout(finish,560);
 }
 function resetPhotoMotion(){
  var main=$('#photosViewerImage'),next=$('#photosViewerNextImage'),viewer=$('#photosViewer');
