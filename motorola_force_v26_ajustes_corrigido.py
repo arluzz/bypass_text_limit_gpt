@@ -145,7 +145,7 @@ def manifest():
 
 
 SW_JS = r"""
-const CACHE_NAME = 'dfb-v34-files-transparent';
+const CACHE_NAME = 'dfb-v35-files-icon-scale';
 const NOTES_LOGO_URL = 'https://play-lh.googleusercontent.com/VUmyYmxyoYYx8UFXOre1d-9__jMcf66yVKUInCw2Mfj2JJ9H_urA92Ga57Tu6J9ikCBG1kFlNX1vmo2HNOwUWg';
 const SETTINGS_ICON_URL = 'https://user.uploads.dev/file/aa159e4552c7eedf02632aeb193cd81c.png';
 const FILES_ICON_URL = 'https://user.uploads.dev/file/3649ea191a08df63364bd36607ac7672.png';
@@ -1013,11 +1013,11 @@ button{border:0;cursor:pointer}
 .app[data-id="notes"] .app-icon .notes-app-logo{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
 
 .app[data-id="files"] .app-icon{background:transparent!important;overflow:hidden!important;box-shadow:0 2px 5px rgba(0,0,0,.25)!important}
-.app[data-id="files"] .app-icon .files-app-logo{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:inherit!important}
+.app[data-id="files"] .app-icon .files-app-logo{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:inherit!important;transform:scale(1.2)!important}
 .app[data-id="settings"] .app-icon{background:#303a4b!important;overflow:hidden!important}
 .app[data-id="settings"] .app-icon .settings-app-logo{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:inherit!important}
 .app-launch-splash .app-icon .settings-app-logo{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:inherit!important;flex:none!important}
-.app-launch-splash .app-icon .files-app-logo{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:inherit!important;flex:none!important}
+.app-launch-splash .app-icon .files-app-logo{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:inherit!important;flex:none!important;transform:scale(1.2)!important}
 
 .notes-app,
 .note-editor{
@@ -1639,7 +1639,7 @@ ICONS.files='<img class="files-app-logo" src="'+FILES_ICON_URL+'" alt="" draggab
 function cacheRemoteAppImages(){
  try{
   if(!('caches' in window))return;
-  caches.open('dfb-v34-files-transparent').then(function(cache){
+  caches.open('dfb-v35-files-icon-scale').then(function(cache){
    return Promise.all([NOTES_LOGO_URL,SETTINGS_ICON_URL,FILES_ICON_URL].map(function(assetUrl){
     return cache.match(assetUrl).then(function(found){
      if(found)return;
