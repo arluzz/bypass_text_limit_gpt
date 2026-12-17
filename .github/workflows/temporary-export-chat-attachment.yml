@@ -1,0 +1,25 @@
+name: Temporary Python attachment export
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/temporary-export-chat-attachment.yml
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout corrected script branch
+        uses: actions/checkout@v4
+        with:
+          ref: fix/ajustes-imagem-exata-20261217
+          path: source
+      - name: Upload complete Python script
+        uses: actions/upload-artifact@v4
+        with:
+          name: motorola-force-v37-full-python
+          path: source/motorola_force_v26_ajustes_corrigido.py
+          if-no-files-found: error
+          retention-days: 1
