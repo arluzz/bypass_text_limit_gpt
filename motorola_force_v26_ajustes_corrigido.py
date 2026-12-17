@@ -2617,3 +2617,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' ||
 @app.route("/")
 def index():
     return Response(INDEX_HTML, mimetype="text/html")
+
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")), debug=False)
