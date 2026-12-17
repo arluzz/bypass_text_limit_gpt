@@ -1010,7 +1010,7 @@ button{border:0;cursor:pointer}
 /* Bloco de Notas — visual nativo, sem cartões contornados ou folha dentro de folha. */
 .app[data-id="notes"] .app-icon{background:#fff!important;overflow:hidden!important}
 .app[data-id="notes"] .app-icon .notes-app-logo{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
-.app[data-id="settings"] .app-icon{background:#fff!important;overflow:hidden!important}
+.app[data-id="settings"] .app-icon{background:#303a4b!important;overflow:hidden!important}
 .app[data-id="settings"] .app-icon .settings-app-logo{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:inherit!important}
 .app-launch-splash .app-icon .settings-app-logo{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:inherit!important;flex:none!important}
 
@@ -1531,6 +1531,7 @@ button{border:0;cursor:pointer}
  pointer-events:auto;user-select:none;-webkit-user-select:none;
 }
 .app-launch-splash.is-visible{opacity:1}
+.app-launch-splash[data-app="settings"] .app-icon{background:#303a4b!important}
 .app-launch-splash .app-icon{
  width:88px!important;height:88px!important;min-width:88px!important;min-height:88px!important;
  border-radius:22px!important;opacity:0;transform:scale(.88);
@@ -1815,6 +1816,7 @@ function showAppLaunch(id){
  if(root)root.classList.add('app-launch-underlay');
  var splash=document.createElement('div');
  splash.className='app-launch-splash';
+  splash.dataset.app=appId;
  splash.setAttribute('aria-hidden','true');
  splash.innerHTML=iconHTML(appId)+'<span class="app-launch-name">'+esc((APPS[appId]||[appId])[0])+'</span>';
  $overlay.appendChild(splash);
