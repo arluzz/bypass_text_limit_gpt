@@ -145,7 +145,7 @@ def manifest():
 
 
 SW_JS = r"""
-const CACHE_NAME = 'dfb-v37-photo-close-animation';
+const CACHE_NAME = 'dfb-v35-files-icon-scale';
 const NOTES_LOGO_URL = 'https://play-lh.googleusercontent.com/VUmyYmxyoYYx8UFXOre1d-9__jMcf66yVKUInCw2Mfj2JJ9H_urA92Ga57Tu6J9ikCBG1kFlNX1vmo2HNOwUWg';
 const SETTINGS_ICON_URL = 'https://user.uploads.dev/file/aa159e4552c7eedf02632aeb193cd81c.png';
 const FILES_ICON_URL = 'https://user.uploads.dev/file/3649ea191a08df63364bd36607ac7672.png';
@@ -1565,23 +1565,6 @@ button{border:0;cursor:pointer}
  .app-launch-splash,.app-launch-splash .app-icon,.app-launch-name,.app-launch-underlay{transition:none!important}
 }
 
-/* Fechamento do visualizador: recolhe suavemente a foto de volta para a galeria. */
-.photos-viewer{
- opacity:1!important;
- transform:scale(1)!important;
- transform-origin:50% 50%!important;
- transition:opacity 190ms ease,transform 220ms cubic-bezier(.2,.8,.2,1)!important;
- will-change:opacity,transform!important;
-}
-.photos-viewer.is-closing{
- opacity:0!important;
- transform:scale(.965)!important;
- pointer-events:none!important;
-}
-@media(prefers-reduced-motion:reduce){
- .photos-viewer{transition:none!important}
-}
-
 </style>
 </head>
 <body>
@@ -1656,7 +1639,7 @@ ICONS.files='<img class="files-app-logo" src="'+FILES_ICON_URL+'" alt="" draggab
 function cacheRemoteAppImages(){
  try{
   if(!('caches' in window))return;
-  caches.open('dfb-v37-photo-close-animation').then(function(cache){
+  caches.open('dfb-v35-files-icon-scale').then(function(cache){
    return Promise.all([NOTES_LOGO_URL,SETTINGS_ICON_URL,FILES_ICON_URL].map(function(assetUrl){
     return cache.match(assetUrl).then(function(found){
      if(found)return;
@@ -1965,8 +1948,8 @@ function setPhotoOffset(img,x){
  if(img)img.style.setProperty('transform','translate3d('+x+'px,0,0)','important');
 }
 function photoTransitionStyle(){
- /* Troca rápida, mantendo uma transição suave sem bloquear o próximo gesto por muito tempo. */
- return 'transform 170ms cubic-bezier(.2,.75,.25,1), opacity 140ms ease-out';
+ /* Finalização mais lenta para a troca não parecer um avanço instantâneo. */
+ return 'transform 390ms cubic-bezier(.18,.72,.22,1), opacity 280ms ease-out';
 }
 function clearPhotoAnimationTimer(){
  if(photoAnimationTimer){clearTimeout(photoAnimationTimer);photoAnimationTimer=null;}
@@ -1982,7 +1965,7 @@ function waitForPhotoMotion(element,callback){
  function onEnd(e){if(e.target===element&&e.propertyName==='transform')finish();}
  if(element)element.addEventListener('transitionend',onEnd);
  /* Fallback para navegadores que não disparam transitionend em imagens ocultas. */
- photoAnimationTimer=setTimeout(finish,240);
+ photoAnimationTimer=setTimeout(finish,490);
 }
 function resetPhotoMotion(){
  var main=$('#photosViewerImage'),next=$('#photosViewerNextImage'),viewer=$('#photosViewer');
@@ -2130,7 +2113,8 @@ photosPicker.addEventListener('change',function(){
 /* Navegação por gesto no Fotos: a camada recebida acompanha o dedo sem transições
    durante o arrasto; ao soltar, anima apenas o trecho restante do movimento. */
 var photoAnimating=false,photoMotionToken=0,photoViewerRequest=0;
-/* Não há intervalo artificial entre gestos: a próxima foto pode ser arrastada assim que a transição rápida termina. */
+/* Intervalo mínimo entre gestos concluídos para evitar passar várias fotos em sequência. */
+var PHOTO_SWIPE_COOLDOWN_MS=700,photoLastSwipeAt=0;
 var photoPreloadCache=Object.create(null);
 function preloadPhoto(index){
  var photo=photoLibrary[index];
@@ -2226,6 +2210,8 @@ function renderPhotoDrag(g){
 $overlay.addEventListener('pointerdown',function(e){
  var viewer=e.target.closest('#photosViewer');
  if(!viewer||viewer.hidden||photoAnimating||e.target.closest('.photos-viewer-bar,.photos-viewer-actions'))return;
+ /* Depois de trocar uma foto, aguarda um instante antes de aceitar outro arrasto. */
+ if(Date.now()-photoLastSwipeAt<PHOTO_SWIPE_COOLDOWN_MS)return;
  if(e.pointerType==='mouse'&&e.button!==0)return;
  var indices=photoIndicesForCurrentView(),pos=indices.indexOf(photosViewerIndex);
  if(pos<0)return;
@@ -2263,6 +2249,7 @@ function finishPhotoPointer(e,cancelled){
  photoAnimating=true;
  main.style.transition='none';next.style.transition='none';
  if(commit){
+  photoLastSwipeAt=Date.now();
   prepareViewerNextPhoto(g.target).then(function(ok){
    if(token!==photoMotionToken)return;
    if(!ok||viewer.hidden){resetPhotoMotion();return;}
@@ -2531,28 +2518,10 @@ function changeClockTab(tab){if(['alarm','clock','stopwatch'].indexOf(tab)<0)ret
 function closePhotoViewer(){
  photoViewerRequest++;photoMotionToken++;photoSwipe=null;photoAnimating=false;clearPhotoAnimationTimer();
  var viewer=$('#photosViewer'),main=$('#photosViewerImage'),next=$('#photosViewerNextImage');
- if(!viewer){photosViewerIndex=-1;return;}
- if(viewer.hidden){photosViewerIndex=-1;return;}
- if(viewer.classList.contains('is-closing'))return;
- viewer.classList.add('is-closing');
- viewer.style.pointerEvents='none';
- var finished=false,closeTimer=null;
- function finishClose(){
-  if(finished)return;finished=true;
-  if(closeTimer)clearTimeout(closeTimer);
-  viewer.removeEventListener('transitionend',onCloseTransitionEnd);
-  viewer.hidden=true;
-  viewer.classList.remove('is-closing');
-  viewer.style.pointerEvents='';
-  if(main){main.onload=null;main.onerror=null;}
-  if(next){next.removeAttribute('src');delete next.dataset.photoIndex;}
-  photosViewerIndex=-1;
- }
- function onCloseTransitionEnd(e){
-  if(e.target===viewer&&e.propertyName==='transform')finishClose();
- }
- viewer.addEventListener('transitionend',onCloseTransitionEnd);
- closeTimer=setTimeout(finishClose,260);
+ if(viewer)viewer.hidden=true;
+ if(main){main.onload=null;main.onerror=null;}
+ if(next){next.removeAttribute('src');delete next.dataset.photoIndex;}
+ photosViewerIndex=-1;
 }
 
 $overlay.addEventListener('click',function(e){
@@ -2648,6 +2617,3 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' ||
 @app.route("/")
 def index():
     return Response(INDEX_HTML, mimetype="text/html")
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")), debug=False)
