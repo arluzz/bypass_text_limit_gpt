@@ -145,10 +145,11 @@ def manifest():
 
 
 SW_JS = r"""
-const CACHE_NAME = 'dfb-v32-settings-icon-offline';
+const CACHE_NAME = 'dfb-v33-files-icon-offline';
 const NOTES_LOGO_URL = 'https://play-lh.googleusercontent.com/VUmyYmxyoYYx8UFXOre1d-9__jMcf66yVKUInCw2Mfj2JJ9H_urA92Ga57Tu6J9ikCBG1kFlNX1vmo2HNOwUWg';
 const SETTINGS_ICON_URL = 'https://user.uploads.dev/file/aa159e4552c7eedf02632aeb193cd81c.png';
-const REMOTE_ASSET_URLS = [NOTES_LOGO_URL, SETTINGS_ICON_URL];
+const FILES_ICON_URL = 'https://user.uploads.dev/file/3649ea191a08df63364bd36607ac7672.png';
+const REMOTE_ASSET_URLS = [NOTES_LOGO_URL, SETTINGS_ICON_URL, FILES_ICON_URL];
 const CORE_URLS = ['/', '/manifest.json', '/icon-192.png', '/icon-512.png', '/api/config'];
 
 self.addEventListener('install', event => {
@@ -1010,9 +1011,13 @@ button{border:0;cursor:pointer}
 /* Bloco de Notas — visual nativo, sem cartões contornados ou folha dentro de folha. */
 .app[data-id="notes"] .app-icon{background:#fff!important;overflow:hidden!important}
 .app[data-id="notes"] .app-icon .notes-app-logo{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+
+.app[data-id="files"] .app-icon{background:#f4f8ff!important;overflow:hidden!important}
+.app[data-id="files"] .app-icon .files-app-logo{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:inherit!important}
 .app[data-id="settings"] .app-icon{background:#303a4b!important;overflow:hidden!important}
 .app[data-id="settings"] .app-icon .settings-app-logo{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:inherit!important}
 .app-launch-splash .app-icon .settings-app-logo{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:inherit!important;flex:none!important}
+.app-launch-splash .app-icon .files-app-logo{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:inherit!important;flex:none!important}
 
 .notes-app,
 .note-editor{
@@ -1532,6 +1537,7 @@ button{border:0;cursor:pointer}
 }
 .app-launch-splash.is-visible{opacity:1}
 .app-launch-splash[data-app="settings"] .app-icon{background:#303a4b!important}
+.app-launch-splash[data-app="files"] .app-icon{background:#f4f8ff!important}
 .app-launch-splash .app-icon{
  width:88px!important;height:88px!important;min-width:88px!important;min-height:88px!important;
  border-radius:22px!important;opacity:0;transform:scale(.88);
@@ -1625,14 +1631,16 @@ ICONS.claude=svg('#D97757','<path d="M14.1432 24.1335 L28.2954 32.0748 L28.5324 
 
 var NOTES_LOGO_URL='https://play-lh.googleusercontent.com/VUmyYmxyoYYx8UFXOre1d-9__jMcf66yVKUInCw2Mfj2JJ9H_urA92Ga57Tu6J9ikCBG1kFlNX1vmo2HNOwUWg';
 var SETTINGS_ICON_URL='https://user.uploads.dev/file/aa159e4552c7eedf02632aeb193cd81c.png';
+var FILES_ICON_URL='https://user.uploads.dev/file/3649ea191a08df63364bd36607ac7672.png';
 ICONS.notes='<img class="notes-app-logo" src="'+NOTES_LOGO_URL+'" alt="" draggable="false">';
 /* Usa a imagem PNG exata fornecida para o app Ajustes. */
 ICONS.settings='<img class="settings-app-logo" src="'+SETTINGS_ICON_URL+'" alt="" draggable="false">';
+ICONS.files='<img class="files-app-logo" src="'+FILES_ICON_URL+'" alt="" draggable="false">';
 function cacheRemoteAppImages(){
  try{
   if(!('caches' in window))return;
-  caches.open('dfb-v32-settings-icon-offline').then(function(cache){
-   return Promise.all([NOTES_LOGO_URL,SETTINGS_ICON_URL].map(function(assetUrl){
+  caches.open('dfb-v33-files-icon-offline').then(function(cache){
+   return Promise.all([NOTES_LOGO_URL,SETTINGS_ICON_URL,FILES_ICON_URL].map(function(assetUrl){
     return cache.match(assetUrl).then(function(found){
      if(found)return;
      var req=new Request(assetUrl,{mode:'no-cors'});
