@@ -1949,7 +1949,7 @@ function setPhotoOffset(img,x){
 }
 function photoTransitionStyle(){
  /* Troca mais ágil, mantendo uma curva suave e sem corte brusco. */
- return 'transform 320ms cubic-bezier(.18,.72,.22,1), opacity 210ms ease-out';
+ return 'transform 220ms cubic-bezier(.18,.72,.22,1), opacity 160ms ease-out';
 }
 function clearPhotoAnimationTimer(){
  if(photoAnimationTimer){clearTimeout(photoAnimationTimer);photoAnimationTimer=null;}
@@ -1965,7 +1965,7 @@ function waitForPhotoMotion(element,callback){
  function onEnd(e){if(e.target===element&&e.propertyName==='transform')finish();}
  if(element)element.addEventListener('transitionend',onEnd);
  /* Fallback para navegadores que não disparam transitionend em imagens ocultas. */
- photoAnimationTimer=setTimeout(finish,430);
+ photoAnimationTimer=setTimeout(finish,320);
 }
 function resetPhotoMotion(){
  var main=$('#photosViewerImage'),next=$('#photosViewerNextImage'),viewer=$('#photosViewer');
@@ -2114,7 +2114,7 @@ photosPicker.addEventListener('change',function(){
    durante o arrasto; ao soltar, anima apenas o trecho restante do movimento. */
 var photoAnimating=false,photoMotionToken=0,photoViewerRequest=0;
 /* Pequena proteção contra toques duplicados; a animação ativa já bloqueia gestos sobrepostos. */
-var PHOTO_SWIPE_COOLDOWN_MS=130,photoLastSwipeAt=0;
+var PHOTO_SWIPE_COOLDOWN_MS=80,photoLastSwipeAt=0;
 var photoPreloadCache=Object.create(null);
 function preloadPhoto(index){
  var photo=photoLibrary[index];
