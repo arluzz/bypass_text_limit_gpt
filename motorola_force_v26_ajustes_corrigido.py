@@ -535,8 +535,8 @@ button{border:0;cursor:pointer}
 .photos-back{width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#e8eaed;cursor:pointer}
 .photos-back:active{background:#303136}
 .photos-back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.photos-brand{width:34px;height:34px;display:grid;place-items:center;margin-right:auto}
-.photos-brand svg{width:30px;height:30px}
+
+
 .photos-toolbar-action{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:transparent;color:#dfe1e5}
 .photos-toolbar-action:active,.photos-chip:active,.photos-nav button:active{background:#303136}
 .photos-toolbar-action svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -1588,9 +1588,9 @@ button{border:0;cursor:pointer}
 
 /* Google Fotos — refinamento visual e linha do tempo */
 .photos-toolbar{height:calc(70px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 15px 0;gap:8px;background:#111214}
-.photos-brand{width:auto;min-width:0;display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-right:auto;color:#f1f3f4}
-.photos-brand svg{width:27px;height:27px;flex:none}
-.photos-brand:after{content:"Google Fotos";display:block;color:#f1f3f4;font-size:19px;font-weight:500;letter-spacing:-.45px;white-space:nowrap}
+
+
+
 .photos-toolbar-action{width:38px;height:38px;color:#e3e5e8}
 .photos-avatar{width:37px;height:37px;flex:none;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,#596f91,#35445d);font-size:15px;font-weight:500}
 .photos-avatar:after{width:12px;height:12px;background:#34a853;border:2px solid #111214}
@@ -1624,13 +1624,15 @@ button{border:0;cursor:pointer}
 .photos-nav button.active .photos-nav-icon{background:#3c414a;color:#f2f4f7}
 @media(max-width:370px){
  .photos-toolbar{gap:5px;padding-left:10px;padding-right:10px}
- .photos-brand{gap:6px}
- .photos-brand:after{font-size:17px}
+
+
  .photos-toolbar-action{width:35px;height:35px}
  .photos-avatar{width:35px;height:35px}
  .photos-chip{padding:0 10px;gap:8px;font-size:12px}
 }
 
+/* Mantém as ações no canto direito após remover o título e a marca. */
+.photos-back + .photos-toolbar-action{margin-left:auto}
 </style>
 </head>
 <body>
