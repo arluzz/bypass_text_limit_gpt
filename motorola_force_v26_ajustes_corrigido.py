@@ -2466,21 +2466,25 @@ function buildList(n){
  return {items:out,position:pos};
 }
 var noteData=null, noteDataKey=null, cardData=null, cardDataKey=null;
+var numberData=null, numberDataKey=null;
 var forcedNoteState={id:'force',title:'Filmes',bodyText:null,pinned:false,updatedAt:''};
 var forcedCardState={id:'force-cards',title:'Baralho',bodyText:null,pinned:false,updatedAt:''};
+var forcedNumberState={id:'force-numbers',title:'Números',bodyText:null,pinned:false,updatedAt:''};
 var customNotes=[];
 var activeNote=null,noteSavedRange=null;
-function saveNotesState(){try{localStorage.setItem('moto_notes_state',JSON.stringify({forced:forcedNoteState,cards:forcedCardState,custom:customNotes}));}catch(e){}}
+function saveNotesState(){try{localStorage.setItem('moto_notes_state',JSON.stringify({forced:forcedNoteState,cards:forcedCardState,numbers:forcedNumberState,custom:customNotes}));}catch(e){}}
 function loadNotesState(){
  try{
   var v=JSON.parse(localStorage.getItem('moto_notes_state')||'null');
   if(v&&v.forced)forcedNoteState=Object.assign(forcedNoteState,v.forced);
   if(v&&v.cards)forcedCardState=Object.assign(forcedCardState,v.cards);
+  if(v&&v.numbers)forcedNumberState=Object.assign(forcedNumberState,v.numbers);
   if(v&&Array.isArray(v.custom))customNotes=v.custom.filter(function(n){if(!n)return false;var title=String(n.title||'').trim();var body=String(n.bodyText||'').replace(/\s/g,'');return !!body||(!!title&&title!=='Nova nota'&&title!=='Sem título');});
  }catch(e){customNotes=[];}
  /* Datas de edição simuladas: entre 2 e 5 dias antes da data local atual. */
  forcedNoteState.updatedAt=noteTime(forcedNoteState.id);
  forcedCardState.updatedAt=noteTime(forcedCardState.id);
+ forcedNumberState.updatedAt=noteTime(forcedNumberState.id);
  customNotes.forEach(function(n){n.updatedAt=noteTime(n.id||n.title);});
  saveNotesState();
 }
@@ -2499,9 +2503,24 @@ function buildCardsList(n){
  return {items:base,position:pos};
 }
 function getCardData(){var key=String(getNumber()||'random')+'|52|Dama de Ouros';if(!cardData||cardDataKey!==key){cardData=buildCardsList(getNumber());cardDataKey=key;if(forcedCardState.forceKey!==key){forcedCardState.bodyText=null;forcedCardState.bodyHtml=null;forcedCardState.title='Baralho';forcedCardState.forceKey=key;}}return cardData;}
+function buildNumbersList(n){
+ var seed=String(n||'random-number-list')+'|force-numbers-v1',h=2166136261;
+ for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619);}
+ function rand(){h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;}
+ var forced=n?Math.max(1,Math.min(99,parseInt(n,10)||1)):(1+Math.floor(rand()*99));
+ var base=[];
+ for(var value=1;value<=99;value++)if(value!==forced)base.push(value);
+ for(var j=base.length-1;j>0;j--){var k=Math.floor(rand()*(j+1)),tmp=base[j];base[j]=base[k];base[k]=tmp;}
+ var pos=n?(((forced-1)%10)+1):(1+Math.floor(rand()*10));
+ var out=base.slice(0,9).map(function(value){return String(value);});
+ out.splice(pos-1,0,String(forced)+' - você escolheu esse número 🧐');
+ return {items:out,position:pos};
+}
+function getNumbersData(){var key=String(getNumber()||'random')+'|10|force-numbers-v1';if(!numberData||numberDataKey!==key){numberData=buildNumbersList(getNumber());numberDataKey=key;if(forcedNumberState.forceKey!==key){forcedNumberState.bodyText=null;forcedNumberState.bodyHtml=null;forcedNumberState.title='Números';forcedNumberState.forceKey=key;}}return numberData;}
 function defaultForcedText(){return getNoteData().items.map(function(t,i){return (i+1)+'. '+t}).join('\n');}
 function defaultCardsText(){return getCardData().items.map(function(t,i){return (i+1)+'. '+t}).join('\n');}
-function defaultTextForNote(note){return note&&note.id==='force-cards'?defaultCardsText():defaultForcedText();}
+function defaultNumbersText(){return getNumbersData().items.join('\n');}
+function defaultTextForNote(note){if(note&&note.id==='force-cards')return defaultCardsText();if(note&&note.id==='force-numbers')return defaultNumbersText();return defaultForcedText();}
 function notePreviewText(note){
  var text=String(note.bodyText==null?defaultTextForNote(note):note.bodyText).replace(/\r/g,'').trim();
  if(!text&&note.bodyHtml&&/<img\b/i.test(note.bodyHtml))return 'Imagem anexada';
@@ -2521,9 +2540,9 @@ function renderNoteCard(note,now){
 }
 function renderNotes(){
  S.noteEditing=false;
- getNoteData();getCardData();
+ getNoteData();getCardData();getNumbersData();
  var now=noteTime();
- var all=[forcedNoteState,forcedCardState].concat(customNotes.slice()).sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0)});
+ var all=[forcedNoteState,forcedCardState,forcedNumberState].concat(customNotes.slice()).sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0)});
  var cards=all.map(function(note){return renderNoteCard(note,now)}).join('');
  $overlay.innerHTML='<section class="notes-app" aria-label="Bloco de Notas">'+
   '<header class="notes-toolbar"><div class="notes-actions"><button type="button" class="notes-icon-btn" data-action="notes-back" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6M9 12h11"/></svg></button></div><div class="notes-toolbar-title">Bloco de Notas</div><div class="notes-actions"><button type="button" class="notes-icon-btn" data-action="note-menu" aria-label="Mais opções"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div></header>'+
@@ -2610,9 +2629,10 @@ function saveActiveNote(){
 }
 function renderEditor(newNote,noteId){
  if(newNote){activeNote={id:'note-'+Date.now(),title:'Nova nota',bodyText:'',bodyHtml:'',pinned:false,updatedAt:'',_new:true};activeNote.updatedAt=noteTime(activeNote.id);}
- else{activeNote=noteId==='force'?forcedNoteState:(noteId==='force-cards'?forcedCardState:(noteId?customNotes.filter(function(n){return n.id===noteId})[0]:forcedNoteState))||forcedNoteState;}
+ else{activeNote=noteId==='force'?forcedNoteState:(noteId==='force-cards'?forcedCardState:(noteId==='force-numbers'?forcedNumberState:(noteId?customNotes.filter(function(n){return n.id===noteId})[0]:forcedNoteState)))||forcedNoteState;}
  if(activeNote===forcedNoteState&&activeNote.bodyText===null)activeNote.bodyText=defaultForcedText();
  if(activeNote===forcedCardState&&activeNote.bodyText===null)activeNote.bodyText=defaultCardsText();
+ if(activeNote===forcedNumberState&&activeNote.bodyText===null)activeNote.bodyText=defaultNumbersText();
  S.noteEditor=true;
  // O texto usa edição nativa do navegador; os controles aparecem quando o campo recebe foco.
  // Uma nota nova já abre pronta para receber texto.
@@ -2828,7 +2848,7 @@ $overlay.addEventListener('click',function(e){
  else if(a==='share'||a==='copy-note'){saveActiveNote();var sourceNote=activeNote||forcedNoteState;var txt=(sourceNote.title||'')+'\n'+(sourceNote.bodyText==null?defaultTextForNote(sourceNote):sourceNote.bodyText);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){showToast('Nota copiada')}).catch(function(){fallbackCopy(txt)});else fallbackCopy(txt);var layer=$('.notes-menu-layer',$overlay);if(layer)layer.remove();}
  else if(a==='note-menu')showNotesMenu();
  else if(a==='close-note-menu'){var layer=$('.notes-menu-layer',$overlay);if(layer)layer.remove();}
- else if(a==='delete-note'){if(!activeNote)activeNote=forcedNoteState;if(activeNote===forcedNoteState){forcedNoteState.bodyText=defaultForcedText();forcedNoteState.title='Filmes';forcedNoteState.pinned=false;}else if(activeNote===forcedCardState){forcedCardState.bodyText=defaultCardsText();forcedCardState.title='Baralho';forcedCardState.pinned=false;}else customNotes=customNotes.filter(function(n){return n.id!==activeNote.id});saveNotesState();activeNote=null;var layer=$('.notes-menu-layer',$overlay);if(layer)layer.remove();renderNotes();S.noteEditor=false;showToast('Nota excluída');}
+ else if(a==='delete-note'){if(!activeNote)activeNote=forcedNoteState;if(activeNote===forcedNoteState){forcedNoteState.bodyText=defaultForcedText();forcedNoteState.title='Filmes';forcedNoteState.pinned=false;}else if(activeNote===forcedCardState){forcedCardState.bodyText=defaultCardsText();forcedCardState.title='Baralho';forcedCardState.pinned=false;}else if(activeNote===forcedNumberState){forcedNumberState.bodyText=defaultNumbersText();forcedNumberState.title='Números';forcedNumberState.pinned=false;}else customNotes=customNotes.filter(function(n){return n.id!==activeNote.id});saveNotesState();activeNote=null;var layer=$('.notes-menu-layer',$overlay);if(layer)layer.remove();renderNotes();S.noteEditor=false;showToast('Nota excluída');}
  else if(a==='format-bold')applyNoteCommand('bold');
  else if(a==='format-italic')applyNoteCommand('italic');
  else if(a==='format-underline')applyNoteCommand('underline');
