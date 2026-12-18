@@ -547,7 +547,15 @@ button{border:0;cursor:pointer}
 .photos-chip svg{width:21px;height:21px;flex:none;fill:none;stroke:#e4e5e8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .photos-chip-thumb{width:32px;height:32px;flex:none;border-radius:50%;object-fit:cover;background:#292b30}
 .photos-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.photos-content{flex:1;min-height:0;overflow:auto;padding:7px 19px 18px;scrollbar-width:none}
+/* Microtransição do conteúdo: a moldura e a navegação permanecem imóveis. */
+.photos-content{
+ flex:1;min-height:0;overflow:auto;padding:7px 19px 18px;scrollbar-width:none;
+ animation:photosContentSettle .17s cubic-bezier(.2,.7,.25,1) both;
+}
+@keyframes photosContentSettle{
+ from{opacity:.82;transform:translate3d(0,4px,0)}
+ to{opacity:1;transform:translate3d(0,0,0)}
+}
 .photos-content::-webkit-scrollbar{display:none}
 .photos-albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:27px;align-content:start}
 .photos-album{min-width:0;text-align:left;background:transparent;color:#e8eaed;padding:0;display:flex;flex-direction:column;align-items:stretch}
