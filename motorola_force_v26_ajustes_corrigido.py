@@ -145,7 +145,7 @@ def manifest():
 
 
 SW_JS = r"""
-const CACHE_NAME = 'dfb-v35-files-icon-scale';
+const CACHE_NAME = 'dfb-v36-home-grid-3col';
 const NOTES_LOGO_URL = 'https://play-lh.googleusercontent.com/VUmyYmxyoYYx8UFXOre1d-9__jMcf66yVKUInCw2Mfj2JJ9H_urA92Ga57Tu6J9ikCBG1kFlNX1vmo2HNOwUWg';
 const SETTINGS_ICON_URL = 'https://user.uploads.dev/file/aa159e4552c7eedf02632aeb193cd81c.png';
 const FILES_ICON_URL = 'https://user.uploads.dev/file/3649ea191a08df63364bd36607ac7672.png';
@@ -1654,6 +1654,21 @@ button{border:0;cursor:pointer}
 }
 @media(min-width:601px) and (pointer:fine){
  .page[data-page="0"],.page[data-page="1"]{grid-auto-rows:102px}
+}
+
+/* Correção estrita da grade principal: exatamente 3 colunas nas duas páginas. */
+#track > .page[data-page="0"],
+#track > .page[data-page="1"]{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;
+ justify-items:stretch!important;
+}
+#track > .page[data-page="0"] > .app,
+#track > .page[data-page="1"] > .app{
+ grid-column:auto!important;
+ width:100%!important;
+ max-width:100%!important;
 }
 </style>
 </head>
