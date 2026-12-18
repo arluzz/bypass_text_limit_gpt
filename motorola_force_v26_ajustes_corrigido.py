@@ -1630,6 +1630,10 @@ button{border:0;cursor:pointer}
  .photos-avatar{width:35px;height:35px}
  .photos-chip{padding:0 10px;gap:8px;font-size:12px}
 }
+
+/* Remover marca e título do topo do aplicativo Fotos. */
+.photos-toolbar .photos-brand{display:none!important}
+.photos-toolbar .photos-brand:after{content:none!important;display:none!important}
 </style>
 </head>
 <body>
