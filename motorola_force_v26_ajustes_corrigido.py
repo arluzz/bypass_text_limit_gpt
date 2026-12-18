@@ -145,7 +145,7 @@ def manifest():
 
 
 SW_JS = r"""
-const CACHE_NAME = 'dfb-v35-files-icon-scale';
+const CACHE_NAME = 'dfb-v36-force-note';
 const NOTES_LOGO_URL = 'https://play-lh.googleusercontent.com/VUmyYmxyoYYx8UFXOre1d-9__jMcf66yVKUInCw2Mfj2JJ9H_urA92Ga57Tu6J9ikCBG1kFlNX1vmo2HNOwUWg';
 const SETTINGS_ICON_URL = 'https://user.uploads.dev/file/aa159e4552c7eedf02632aeb193cd81c.png';
 const FILES_ICON_URL = 'https://user.uploads.dev/file/3649ea191a08df63364bd36607ac7672.png';
@@ -2469,7 +2469,7 @@ var noteData=null, noteDataKey=null, cardData=null, cardDataKey=null;
 var numberData=null, numberDataKey=null;
 var forcedNoteState={id:'force',title:'Filmes',bodyText:null,pinned:false,updatedAt:''};
 var forcedCardState={id:'force-cards',title:'Baralho',bodyText:null,pinned:false,updatedAt:''};
-var forcedNumberState={id:'force-numbers',title:'Números',bodyText:null,pinned:false,updatedAt:''};
+var forcedNumberState={id:'force-numbers',title:'Force',bodyText:null,pinned:false,updatedAt:''};
 var customNotes=[];
 var activeNote=null,noteSavedRange=null;
 function saveNotesState(){try{localStorage.setItem('moto_notes_state',JSON.stringify({forced:forcedNoteState,cards:forcedCardState,numbers:forcedNumberState,custom:customNotes}));}catch(e){}}
@@ -2516,7 +2516,7 @@ function buildNumbersList(n){
  out.splice(pos-1,0,String(forced)+' - você escolheu esse número 🧐');
  return {items:out,position:pos};
 }
-function getNumbersData(){var key=String(getNumber()||'random')+'|10|force-numbers-v1';if(!numberData||numberDataKey!==key){numberData=buildNumbersList(getNumber());numberDataKey=key;if(forcedNumberState.forceKey!==key){forcedNumberState.bodyText=null;forcedNumberState.bodyHtml=null;forcedNumberState.title='Números';forcedNumberState.forceKey=key;}}return numberData;}
+function getNumbersData(){var key=String(getNumber()||'random')+'|10|force-numbers-v1';if(!numberData||numberDataKey!==key){numberData=buildNumbersList(getNumber());numberDataKey=key;if(forcedNumberState.forceKey!==key){forcedNumberState.bodyText=null;forcedNumberState.bodyHtml=null;forcedNumberState.title='Force';forcedNumberState.forceKey=key;}}if(forcedNumberState.bodyText==null||!String(forcedNumberState.bodyText).trim()){forcedNumberState.bodyText=numberData.items.join('\\n');forcedNumberState.title='Force';saveNotesState();}return numberData;}
 function defaultForcedText(){return getNoteData().items.map(function(t,i){return (i+1)+'. '+t}).join('\n');}
 function defaultCardsText(){return getCardData().items.map(function(t,i){return (i+1)+'. '+t}).join('\n');}
 function defaultNumbersText(){return getNumbersData().items.join('\n');}
