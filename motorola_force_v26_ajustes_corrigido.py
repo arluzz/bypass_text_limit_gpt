@@ -2516,7 +2516,7 @@ function buildNumbersList(n){
  out.splice(pos-1,0,String(forced)+' - você escolheu esse número 🧐');
  return {items:out,position:pos};
 }
-function getNumbersData(){var key=String(getNumber()||'random')+'|10|force-numbers-v1';if(!numberData||numberDataKey!==key){numberData=buildNumbersList(getNumber());numberDataKey=key;if(forcedNumberState.forceKey!==key){forcedNumberState.bodyText=null;forcedNumberState.bodyHtml=null;forcedNumberState.title='Force';forcedNumberState.forceKey=key;}}if(forcedNumberState.bodyText==null||!String(forcedNumberState.bodyText).trim()){forcedNumberState.bodyText=numberData.items.join('\\n');forcedNumberState.title='Force';saveNotesState();}return numberData;}
+function getNumbersData(){var key=String(getNumber()||'random')+'|10|force-numbers-v1';if(!numberData||numberDataKey!==key){numberData=buildNumbersList(getNumber());numberDataKey=key;if(forcedNumberState.forceKey!==key){forcedNumberState.bodyText=null;forcedNumberState.bodyHtml=null;forcedNumberState.title='Force';forcedNumberState.forceKey=key;}}if(forcedNumberState.bodyText==null||!String(forcedNumberState.bodyText).trim()){forcedNumberState.bodyText=numberData.items.join('\n');forcedNumberState.title='Force';saveNotesState();}return numberData;}
 function defaultForcedText(){return getNoteData().items.map(function(t,i){return (i+1)+'. '+t}).join('\n');}
 function defaultCardsText(){return getCardData().items.map(function(t,i){return (i+1)+'. '+t}).join('\n');}
 function defaultNumbersText(){return getNumbersData().items.join('\n');}
