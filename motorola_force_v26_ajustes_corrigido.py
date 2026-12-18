@@ -1585,6 +1585,51 @@ button{border:0;cursor:pointer}
  .app-launch-splash,.app-launch-splash .app-icon,.app-launch-name,.app-launch-underlay{transition:none!important}
 }
 
+
+/* Google Fotos — refinamento visual e linha do tempo */
+.photos-toolbar{height:calc(70px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 15px 0;gap:8px;background:#111214}
+.photos-brand{width:auto;min-width:0;display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-right:auto;color:#f1f3f4}
+.photos-brand svg{width:27px;height:27px;flex:none}
+.photos-brand:after{content:"Google Fotos";display:block;color:#f1f3f4;font-size:19px;font-weight:500;letter-spacing:-.45px;white-space:nowrap}
+.photos-toolbar-action{width:38px;height:38px;color:#e3e5e8}
+.photos-avatar{width:37px;height:37px;flex:none;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,#596f91,#35445d);font-size:15px;font-weight:500}
+.photos-avatar:after{width:12px;height:12px;background:#34a853;border:2px solid #111214}
+.photos-shortcuts{gap:8px;padding:4px 16px 17px}
+.photos-chip{height:48px;gap:11px;padding:0 13px;border:1px solid #3b3e43;border-radius:16px;background:#1a1b1f;color:#e7e9ed;font-size:13px}
+.photos-chip svg{width:19px;height:19px;stroke:#d9dce2}
+.photos-chip-thumb{width:29px;height:29px}
+.photos-content--timeline{padding:0 0 16px}
+.photos-content--timeline .photos-day-section{margin:0 0 17px}
+.photos-day-title{margin:13px 16px 9px;color:#e8eaed;font-size:15px;line-height:20px;font-weight:600;letter-spacing:.05px}
+.photos-content--timeline .photos-grid,
+.photos-content--search .photos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2px;row-gap:2px;align-content:start}
+.photos-content--timeline .photos-album.photo-tile,
+.photos-content--search .photos-album.photo-tile{position:relative;display:block;min-width:0;overflow:hidden;padding:0;border-radius:2px;background:#1b1d21}
+.photos-content--timeline .photos-album-cover,
+.photos-content--search .photos-album-cover{position:relative;width:100%;aspect-ratio:1/1;border-radius:2px;overflow:hidden;background:#202226}
+.photos-content--timeline .photos-album-cover img,
+.photos-content--search .photos-album-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.photos-content--timeline .photos-album-name{display:none}
+.photos-content--search .photos-album-name{display:block;margin:7px 5px 9px;color:#d8dbe1;font-size:11px;line-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.photo-favorite-mark{position:absolute;top:6px;right:6px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:rgba(20,21,24,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+.photo-favorite-mark svg{width:13px;height:13px;fill:#fff;stroke:#fff;stroke-width:1.4}
+.photos-content--albums{padding:8px 16px 20px}
+.photos-content--albums .photos-albums{column-gap:12px;row-gap:21px}
+.photos-content--albums .photos-album-cover{border-radius:16px;aspect-ratio:1.08/1}
+.photos-content--albums .photos-album-name{margin:9px 2px 3px;font-size:14px;line-height:19px;font-weight:500}
+.photos-content--albums .photos-album-count{margin:0 2px;font-size:12px;color:#9da2aa}
+.photos-nav{height:75px;background:#191a1e;border-top:1px solid rgba(255,255,255,.035);box-shadow:0 -5px 18px rgba(0,0,0,.12)}
+.photos-nav button{font-size:11px;font-weight:500}
+.photos-nav-icon{width:48px;height:29px}
+.photos-nav button.active .photos-nav-icon{background:#3c414a;color:#f2f4f7}
+@media(max-width:370px){
+ .photos-toolbar{gap:5px;padding-left:10px;padding-right:10px}
+ .photos-brand{gap:6px}
+ .photos-brand:after{font-size:17px}
+ .photos-toolbar-action{width:35px;height:35px}
+ .photos-avatar{width:35px;height:35px}
+ .photos-chip{padding:0 10px;gap:8px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -1617,7 +1662,7 @@ var photosViewerIndex=-1,photoSwipe=null,photoAnimationTimer=null;
 var appLaunchSeenMemory={};
 var $home=$('#home'),$pager=$('#pager'),$track=$('#track'),$overlay=$('#overlay'),$dots=$('#dots'),$wallpaper=$('.wallpaper'),$dock=$('#homeDock');
 var drag=null,suppressClick=false,toastTimer=null,snackTimer=null,blankTapCount=0,blankTapTimer=null,wallpaperPicker=$('#wallpaperPicker');
-var photosPicker=$('#photosPicker'),photoLibrary=[],photosPickerRequested=false,photosTab='albums',photosAlbumFilter=null,photosSearchMatches=null,photosTransitioning=false;
+var photosPicker=$('#photosPicker'),photoLibrary=[],photosPickerRequested=false,photosTab='photos',photosAlbumFilter=null,photosSearchMatches=null,photosTransitioning=false;
 var P_OA='M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zM9.404 10.498l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z';
 function svg(bg,body){return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="24" fill="'+bg+'"/>'+body+'</svg>'}
 var ICONS={
@@ -1828,7 +1873,7 @@ function openApp(id,el){
  if(!APPS[id])return;
  S.open=id;S.noteEditor=false;S.searchText='';
  $home.classList.add('hidden');$overlay.innerHTML='';$overlay.classList.add('show');
- if(id==='notes')renderNotes();else if(id==='stopwatch')renderStopwatch();else if(id==='photos'){photosTab='albums';photosAlbumFilter=null;photosSearchMatches=null;renderPhotos();restorePhotos().then(function(){if(S.open==='photos')renderPhotos()});}else renderGeneric(id);
+ if(id==='notes')renderNotes();else if(id==='stopwatch')renderStopwatch();else if(id==='photos'){photosTab='photos';photosAlbumFilter=null;photosSearchMatches=null;renderPhotos();restorePhotos().then(function(){if(S.open==='photos')renderPhotos()});}else renderGeneric(id);
  showAppLaunch(id);
 }
 function showAppLaunch(id){
@@ -1866,10 +1911,68 @@ function photosSvg(name){
  var paths={share:'<path d="M12 16V4m-5 5 5-5 5 5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',cloud:'<path d="M7 18a4 4 0 1 1 .7-7.94A5.5 5.5 0 0 1 18.5 11a3.5 3.5 0 0 1-.5 7H7z"/><path d="M12 10v7m-3-3 3 3 3-3"/>',edit:'<path d="m4 16.5-.8 3.3 3.3-.8L19 6.5 16.5 4 4 16.5zM14.8 5.7l3.5 3.5"/>',add:'<path d="M12 5v14M5 12h14"/>',plus:'<path d="M12 5v14M5 12h14"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/>',trash:'<path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/>',phone:'<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 5h4M10 18h4"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>',create:'<path d="m4 20 4.2-1 10.9-10.9a2.1 2.1 0 0 0-3-3L5.2 16zM14.8 6.2l3 3"/>',album:'<path d="M4 19V5m5 14V9m5 10V3m5 16v-7"/>',photo:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m5 17 5-5 3 3 2-2 4 4"/>'};
  return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(paths[name]||paths.image)+'</svg>';
 }
+function photoDateStamp(photo){
+ var stamp=Number(photo&&(photo.lastModified||photo.addedAt)||0);
+ return isFinite(stamp)&&stamp>0?stamp:0;
+}
+function sortPhotoIndices(indices){
+ return indices.slice().sort(function(a,b){
+  return photoDateStamp(photoLibrary[b])-photoDateStamp(photoLibrary[a]);
+ });
+}
+function photoDayKey(photo){
+ var d=new Date(photoDateStamp(photo));
+ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function photoDayLabel(photo){
+ var d=new Date(photoDateStamp(photo)),now=new Date();
+ var today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+ var day=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+ var distance=Math.round((today-day)/86400000);
+ if(distance===0)return 'Hoje';
+ if(distance===1)return 'Ontem';
+ var options={day:'numeric',month:'long'};
+ if(d.getFullYear()!==now.getFullYear())options.year='numeric';
+ return d.toLocaleDateString('pt-BR',options);
+}
 function photoAlbumGroups(){
  var groups={},order=[];
- photoLibrary.forEach(function(photo,index){if(photo.trashedAt)return;var n=(photo.name||'').toLowerCase(),key='Todas as fotos';if(/screenshot|screen.?shot|captura|print/.test(n))key='Screenshots';else if(/pin|wallpaper|fundo/.test(n))key='Pins';else if(/download|baixad/.test(n))key='Download';if(!groups[key]){groups[key]=[];order.push(key)}groups[key].push(index)});
- return order.map(function(name){return {name:name,indices:groups[name]}});
+ photoLibrary.forEach(function(photo,index){
+  if(photo.trashedAt)return;
+  var n=(photo.name||'').toLowerCase(),key='Todas as fotos';
+  if(/screenshot|screen.?shot|captura|print/.test(n))key='Screenshots';
+  else if(/pin|wallpaper|fundo/.test(n))key='Pins';
+  else if(/download|baixad/.test(n))key='Download';
+  if(!groups[key]){groups[key]=[];order.push(key);}
+  groups[key].push(index);
+ });
+ return order.map(function(name){
+  return {name:name,indices:sortPhotoIndices(groups[name])};
+ });
+}
+function renderPhotoGrid(indices,showNames){
+ var grouped=[],byDay=Object.create(null),sorted=sortPhotoIndices(indices);
+ sorted.forEach(function(index){
+  var photo=photoLibrary[index];
+  if(!photo||photo.trashedAt)return;
+  var key=photoDayKey(photo);
+  if(!byDay[key]){
+   var section={key:key,label:photoDayLabel(photo),indices:[]};
+   byDay[key]=section;grouped.push(section);
+  }
+  byDay[key].indices.push(index);
+ });
+ return grouped.map(function(section){
+  var tiles=section.indices.map(function(index){
+   var photo=photoLibrary[index],name=photo.name||'Imagem';
+   var favorite=photo.favorite?'<span class="photo-favorite-mark" aria-label="Favorito">'+photosSvg('star')+'</span>':'';
+   return '<button type="button" class="photos-album photo-tile" data-action="photo-view" data-photo-index="'+index+'" aria-label="Abrir foto: '+esc(name)+'">'+
+    '<span class="photos-album-cover"><img src="'+photo.url+'" alt="" loading="lazy" decoding="async">'+favorite+'</span>'+
+    (showNames?'<span class="photos-album-name">'+esc(name)+'</span>':'')+
+    '</button>';
+  }).join('');
+  return '<section class="photos-day-section"><h2 class="photos-day-title">'+esc(section.label)+'</h2><div class="photos-albums photos-grid">'+tiles+'</div></section>';
+ }).join('');
 }
 function renderPhotos(){
  var launchSplash=$('.app-launch-splash',$overlay);
@@ -1879,14 +1982,14 @@ function renderPhotos(){
   content=cards||'<div class="photos-empty">'+photosSvg('image')+'<b>Nenhuma foto selecionada</b><span>Adicione fotos do dispositivo para montar seus álbuns. O acesso à galeria é autorizado pelo seletor do aparelho.</span></div>';
  }else if(active==='photos'){
   var indices=photosAlbumFilter==='Lixeira'?photoLibrary.map(function(photo,i){return photo.trashedAt?i:-1}).filter(function(i){return i>=0}):photosAlbumFilter==='Favoritos'?photoLibrary.map(function(photo,i){return photo.favorite&&!photo.trashedAt?i:-1}).filter(function(i){return i>=0}):photosAlbumFilter?((groups.filter(function(g){return g.name===photosAlbumFilter})[0]||{indices:[]}).indices):photoLibrary.map(function(photo,i){return !photo.trashedAt?i:-1}).filter(function(i){return i>=0});
-  content=indices.length?'<div class="photos-albums">'+indices.map(function(index){var photo=photoLibrary[index];return '<button type="button" class="photos-album photo-tile" data-action="photo-view" data-photo-index="'+index+'" aria-label="Abrir foto"><span class="photos-album-cover"><img src="'+photo.url+'" alt="" loading="lazy"></span></button>'}).join('')+'</div>':'<div class="photos-empty">'+photosSvg('image')+'<b>'+(photosAlbumFilter==='Lixeira'?'Lixeira vazia':photosAlbumFilter==='Favoritos'?'Nenhuma foto favorita':'Suas fotos aparecerão aqui')+'</b><span>'+(photosAlbumFilter==='Lixeira'?'As fotos removidas aparecerão aqui.':'Toque no botão + para escolher imagens da galeria do dispositivo.')+'</span></div>';
+  content=indices.length?renderPhotoGrid(indices,false):'<div class="photos-empty">'+photosSvg('image')+'<b>'+(photosAlbumFilter==='Lixeira'?'Lixeira vazia':photosAlbumFilter==='Favoritos'?'Nenhuma foto favorita':'Suas fotos aparecerão aqui')+'</b><span>'+(photosAlbumFilter==='Lixeira'?'As fotos removidas aparecerão aqui.':'Toque no botão + para escolher imagens da galeria do dispositivo.')+'</span></div>';
  }else if(active==='search'){
   content='<div class="photos-empty">'+photosSvg('search')+'<b>Pesquisar na sua galeria</b><span>As fotos selecionadas aparecerão aqui e poderão ser encontradas pelos nomes dos arquivos.</span><input class="photos-search-input" id="photosSearchInput" placeholder="Pesquisar fotos" style="margin-top:18px;width:100%;max-width:280px;padding:13px 16px;border-radius:24px;background:#292a2e;color:#eee;border:1px solid #45464a"></div>';
  }else{
   content='<div class="photos-empty">'+photosSvg('create')+'<b>Criar</b><span>Crie uma animação, colagem ou filme com as imagens selecionadas.</span><button type="button" class="photos-create-action" data-action="photos-pick">Escolher fotos</button></div>';
  }
  var logo=ICONS.photos||'';
- $overlay.innerHTML='<section class="photos-app" aria-label="Fotos"><header class="photos-toolbar"><button type="button" class="photos-back" data-action="close" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="photos-brand">'+logo+'</span><button type="button" class="photos-toolbar-action" data-action="photos-pick" aria-label="Adicionar fotos">'+photosSvg('plus')+'</button><button type="button" class="photos-toolbar-action" data-action="photos-notifications" aria-label="Notificações">'+photosSvg('bell')+'</button><button type="button" class="photos-avatar" data-action="photos-profile" aria-label="Conta">M</button></header><div class="photos-shortcuts"><button type="button" class="photos-chip" data-action="photos-shortcut" data-shortcut="Favoritos">'+photosSvg('star')+'<span>Favoritos</span></button><button type="button" class="photos-chip" data-action="photos-shortcut" data-shortcut="Lixeira">'+photosSvg('trash')+'<span>Lixeira</span></button><button type="button" class="photos-chip" data-action="photos-shortcut" data-shortcut="Pins"><img class="photos-chip-thumb" src="'+(photoLibrary[0]?photoLibrary[0].url:'')+'" alt="" onerror="this.style.visibility=\'hidden\'"><span>Pins</span></button><button type="button" class="photos-chip" data-action="photos-shortcut" data-shortcut="Capturas de tela">'+photosSvg('phone')+'<span>Capturas de tela</span></button></div><div class="photos-content" id="photosContent">'+content+'</div><nav class="photos-nav" aria-label="Navegação Fotos"><button type="button" data-action="photos-tab" data-tab="photos" class="'+(active==='photos'?'active':'')+'"><span class="photos-nav-icon">'+photosSvg('photo')+'</span>Fotos</button><button type="button" data-action="photos-tab" data-tab="albums" class="'+(active==='albums'?'active':'')+'"><span class="photos-nav-icon">'+photosSvg('album')+'</span>Álbuns</button><button type="button" data-action="photos-tab" data-tab="create" class="'+(active==='create'?'active':'')+'"><span class="photos-nav-icon">'+photosSvg('create')+'</span>Criar</button><button type="button" data-action="photos-tab" data-tab="search" class="'+(active==='search'?'active':'')+'"><span class="photos-nav-icon">'+photosSvg('search')+'</span>Pesquisar</button></nav><div class="photos-viewer" id="photosViewer" hidden>'+
+ $overlay.innerHTML='<section class="photos-app" aria-label="Fotos"><header class="photos-toolbar"><button type="button" class="photos-back" data-action="close" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="photos-brand">'+logo+'</span><button type="button" class="photos-toolbar-action" data-action="photos-pick" aria-label="Adicionar fotos">'+photosSvg('plus')+'</button><button type="button" class="photos-toolbar-action" data-action="photos-notifications" aria-label="Notificações">'+photosSvg('bell')+'</button><button type="button" class="photos-avatar" data-action="photos-profile" aria-label="Conta">M</button></header><div class="photos-shortcuts"><button type="button" class="photos-chip" data-action="photos-shortcut" data-shortcut="Favoritos">'+photosSvg('star')+'<span>Favoritos</span></button><button type="button" class="photos-chip" data-action="photos-shortcut" data-shortcut="Lixeira">'+photosSvg('trash')+'<span>Lixeira</span></button><button type="button" class="photos-chip" data-action="photos-shortcut" data-shortcut="Pins"><img class="photos-chip-thumb" src="'+(photoLibrary[0]?photoLibrary[0].url:'')+'" alt="" onerror="this.style.visibility=\'hidden\'"><span>Pins</span></button><button type="button" class="photos-chip" data-action="photos-shortcut" data-shortcut="Capturas de tela">'+photosSvg('phone')+'<span>Capturas de tela</span></button></div><div class="photos-content '+(active==='photos'?'photos-content--timeline':active==='albums'?'photos-content--albums':active==='search'?'photos-content--search':'photos-content--other')+'" id="photosContent">'+content+'</div><nav class="photos-nav" aria-label="Navegação Fotos"><button type="button" data-action="photos-tab" data-tab="photos" class="'+(active==='photos'?'active':'')+'"><span class="photos-nav-icon">'+photosSvg('photo')+'</span>Fotos</button><button type="button" data-action="photos-tab" data-tab="albums" class="'+(active==='albums'?'active':'')+'"><span class="photos-nav-icon">'+photosSvg('album')+'</span>Álbuns</button><button type="button" data-action="photos-tab" data-tab="create" class="'+(active==='create'?'active':'')+'"><span class="photos-nav-icon">'+photosSvg('create')+'</span>Criar</button><button type="button" data-action="photos-tab" data-tab="search" class="'+(active==='search'?'active':'')+'"><span class="photos-nav-icon">'+photosSvg('search')+'</span>Pesquisar</button></nav><div class="photos-viewer" id="photosViewer" hidden>'+
  '<div class="photos-viewer-bar">'+
  '<button type="button" class="photo-viewer-back" data-action="photo-close" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>'+
  '<div class="photos-viewer-date-block"><strong id="photoViewerDate">16 de dezembro</strong><div class="photos-viewer-meta-line"><time id="photoViewerTime">19:37</time><span id="photoViewerCount">1 de 1 fotos</span></div></div>'+
@@ -1927,14 +2030,20 @@ function openPhotoAlbumFromCard(button){
  }
 }
 function photoIndicesForCurrentView(){
- if(photosTab==='search'&&photosSearchMatches)return photosSearchMatches.filter(function(i){return photoLibrary[i]&&!photoLibrary[i].trashedAt});
- if(photosTab==='photos'&&photosAlbumFilter==='Lixeira')return photoLibrary.map(function(photo,i){return photo.trashedAt?i:-1}).filter(function(i){return i>=0});
- if(photosTab==='photos'&&photosAlbumFilter==='Favoritos')return photoLibrary.map(function(photo,i){return photo.favorite&&!photo.trashedAt?i:-1}).filter(function(i){return i>=0});
- if(photosTab==='photos'&&photosAlbumFilter){
+ var indices=[];
+ if(photosTab==='search'&&photosSearchMatches){
+  indices=photosSearchMatches.filter(function(i){return photoLibrary[i]&&!photoLibrary[i].trashedAt;});
+ }else if(photosTab==='photos'&&photosAlbumFilter==='Lixeira'){
+  indices=photoLibrary.map(function(photo,i){return photo.trashedAt?i:-1}).filter(function(i){return i>=0;});
+ }else if(photosTab==='photos'&&photosAlbumFilter==='Favoritos'){
+  indices=photoLibrary.map(function(photo,i){return photo.favorite&&!photo.trashedAt?i:-1}).filter(function(i){return i>=0;});
+ }else if(photosTab==='photos'&&photosAlbumFilter){
   var groups=photoAlbumGroups(),group=groups.filter(function(g){return g.name===photosAlbumFilter})[0];
-  return group?group.indices.slice():[];
+  indices=group?group.indices.slice():[];
+ }else{
+  indices=photoLibrary.map(function(photo,i){return !photo.trashedAt?i:-1}).filter(function(i){return i>=0;});
  }
- return photoLibrary.map(function(photo,i){return !photo.trashedAt?i:-1}).filter(function(i){return i>=0});
+ return sortPhotoIndices(indices);
 }
 function updatePhotoViewerMeta(index){
  var photo=photoLibrary[index];if(!photo)return;
@@ -2312,7 +2421,16 @@ function finishPhotoPointer(e,cancelled){
 }
 $overlay.addEventListener('pointerup',function(e){finishPhotoPointer(e,false);});
 $overlay.addEventListener('pointercancel',function(e){finishPhotoPointer(e,true);});
-$overlay.addEventListener('input',function(e){if(e.target&&e.target.id==='photosSearchInput'){var q=e.target.value.toLowerCase(),box=$('#photosContent');if(!box)return;var found=photoLibrary.map(function(p,i){return {p:p,i:i}}).filter(function(x){return x.p.name.toLowerCase().indexOf(q)>=0});photosSearchMatches=found.map(function(x){return x.i});box.innerHTML=found.length?'<div class="photos-albums">'+found.map(function(x){return '<button type="button" class="photos-album" data-action="photo-view" data-photo-index="'+x.i+'"><span class="photos-album-cover"><img src="'+x.p.url+'" alt=""></span><span class="photos-album-name">'+esc(x.p.name)+'</span></button>'}).join('')+'</div>':'<div class="photos-empty"><b>Nenhum resultado</b></div>';}});
+$overlay.addEventListener('input',function(e){
+ if(!e.target||e.target.id!=='photosSearchInput')return;
+ var q=String(e.target.value||'').trim().toLowerCase(),box=$('#photosContent');
+ if(!box)return;
+ var found=photoLibrary.map(function(p,i){return {p:p,i:i};}).filter(function(x){
+  return !x.p.trashedAt&&String(x.p.name||'').toLowerCase().indexOf(q)>=0;
+ });
+ photosSearchMatches=found.map(function(x){return x.i;});
+ box.innerHTML=found.length?renderPhotoGrid(photosSearchMatches,true):'<div class="photos-empty"><b>Nenhum resultado</b><span>Tente outro nome de arquivo.</span></div>';
+});
 
 
 function noteTime(seed){
