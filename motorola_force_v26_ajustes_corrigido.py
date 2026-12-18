@@ -867,9 +867,9 @@ button{border:0;cursor:pointer}
 }
 .note-card-preview,.editor-lines{font-variant-emoji:emoji;font-family:Roboto,"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
 
-/* DFB V26 — entrada suave do Fotos e grade sem nomes de arquivo. */
-.photos-app{animation:dfbPhotosOpen .34s cubic-bezier(.2,.8,.2,1) both;will-change:transform}
-@keyframes dfbPhotosOpen{from{transform:translateY(10px) scale(.985)}to{transform:translateY(0) scale(1)}}
+/* A entrada inicial do app já é feita pelo splash; manter a tela estável
+   ao trocar de álbum/aba evita recriar a página com um salto de escala/posição. */
+.photos-app{animation:none!important;will-change:auto}
 .photos-album.photo-tile .photos-album-cover{border-radius:3px;aspect-ratio:1/1;background:#202124;overflow:hidden}
 .photos-album.photo-tile .photos-album-cover img{transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
 .photos-album.photo-tile:active .photos-album-cover img{transform:scale(.97);opacity:.88}
