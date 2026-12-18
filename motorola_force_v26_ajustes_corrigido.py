@@ -1633,6 +1633,28 @@ button{border:0;cursor:pointer}
 
 /* Mantém as ações no canto direito após remover o título e a marca. */
 .photos-back + .photos-toolbar-action{margin-left:auto}
+
+/* Duas páginas principais: 3 apps de acesso rápido + grade numérica 3x3. */
+.page[data-page="0"],.page[data-page="1"]{
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-auto-rows:clamp(88px,11.2vh,104px);
+ column-gap:0;row-gap:0;
+}
+.page[data-page="0"] .app,.page[data-page="1"] .app{
+ min-height:0;align-self:start;justify-self:stretch;
+}
+.page[data-page="0"] .app-icon,.page[data-page="1"] .app-icon{
+ width:var(--icon);height:var(--icon);border-radius:17px;
+}
+.page[data-page="0"] .app-label,.page[data-page="1"] .app-label{
+ margin-top:1px;font-size:11px;line-height:14px;font-weight:500;
+}
+@media(max-height:720px){
+ .page[data-page="0"],.page[data-page="1"]{grid-auto-rows:clamp(76px,11vh,90px)}
+}
+@media(min-width:601px) and (pointer:fine){
+ .page[data-page="0"],.page[data-page="1"]{grid-auto-rows:102px}
+}
 </style>
 </head>
 <body>
@@ -1722,9 +1744,19 @@ function cacheRemoteAppImages(){
 }
 cacheRemoteAppImages();
 
+/* Novos aplicativos da grade inicial: ícones vetoriais locais e detalhados. */
+ICONS.phone=svg('url(#phoneSurface)','<defs><linearGradient id="phoneSurface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#54d889"/><stop offset=".55" stop-color="#22bd75"/><stop offset="1" stop-color="#07965e"/></linearGradient><linearGradient id="phoneGlass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e9fff3"/></linearGradient></defs><circle cx="50" cy="50" r="39" fill="url(#phoneSurface)"/><path d="M32 24c-3 1-7 6-7 10 0 20 21 41 41 41 4 0 9-4 10-8l-3-8-14-7-7 8c-8-4-14-10-18-18l8-7-7-14z" fill="url(#phoneGlass)" stroke="#e8fff2" stroke-width="1.2" stroke-linejoin="round"/><path d="M32 25l7 14-8 7M58 60l7-8 11 7" fill="none" stroke="#c5f7dc" stroke-width="1.4" opacity=".8"/>');
+ICONS.messages=svg('url(#messagesSurface)','<defs><linearGradient id="messagesSurface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#61b6ff"/><stop offset=".52" stop-color="#3989f5"/><stop offset="1" stop-color="#2864dc"/></linearGradient><linearGradient id="messagesBubble" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eaf4ff"/></linearGradient></defs><rect x="9" y="10" width="82" height="80" rx="25" fill="url(#messagesSurface)"/><path d="M50 22c-17 0-30 11-30 26 0 8 4 15 12 20l-3 11 14-6c2 .5 5 1 7 1 17 0 30-11 30-26S67 22 50 22z" fill="url(#messagesBubble)"/><path d="M36 46h28M36 57h19" stroke="#4c9cf4" stroke-width="4.5" stroke-linecap="round"/><circle cx="70" cy="30" r="5" fill="#fff" opacity=".22"/>');
+ICONS.camera=svg('url(#cameraBody)','<defs><linearGradient id="cameraBody" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#89919d"/><stop offset=".35" stop-color="#545d6b"/><stop offset="1" stop-color="#242a35"/></linearGradient><linearGradient id="cameraTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#aeb6c1"/><stop offset="1" stop-color="#4a5360"/></linearGradient><radialGradient id="cameraLens" cx=".32" cy=".25" r=".82"><stop stop-color="#a9d8ff"/><stop offset=".16" stop-color="#426f9d"/><stop offset=".38" stop-color="#172d4d"/><stop offset=".67" stop-color="#080e19"/><stop offset=".86" stop-color="#25364d"/><stop offset="1" stop-color="#05080e"/></radialGradient><linearGradient id="cameraRim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f7fa"/><stop offset=".35" stop-color="#778290"/><stop offset=".7" stop-color="#303946"/><stop offset="1" stop-color="#c4ccd5"/></linearGradient></defs><rect x="8" y="27" width="84" height="58" rx="13" fill="url(#cameraBody)" stroke="#b9c0ca" stroke-opacity=".45" stroke-width="1.5"/><path d="M27 29l7-11h31l8 11" fill="url(#cameraTop)" stroke="#bac2ce" stroke-opacity=".5" stroke-width="1.3"/><rect x="15" y="34" width="70" height="44" rx="8" fill="#303946" opacity=".42"/><circle cx="51" cy="56" r="22" fill="#151d29" stroke="url(#cameraRim)" stroke-width="4"/><circle cx="51" cy="56" r="16.5" fill="url(#cameraLens)" stroke="#9ca9b9" stroke-opacity=".7" stroke-width="1.2"/><circle cx="45" cy="49" r="4.2" fill="#d6efff" opacity=".58"/><circle cx="76" cy="40" r="3.2" fill="#e6edf5"/><circle cx="76" cy="40" r="5.5" fill="none" stroke="#d3dbe5" stroke-opacity=".4"/><path d="M18 32h64" stroke="#fff" stroke-opacity=".24" stroke-width="1.4"/>');
+ICONS.contacts=svg('#f8faff','<defs><linearGradient id="contactsBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#65b8ff"/><stop offset="1" stop-color="#2867d9"/></linearGradient></defs><rect x="8" y="9" width="84" height="82" rx="22" fill="#f7f9ff"/><rect x="17" y="18" width="33" height="64" rx="12" fill="url(#contactsBlue)"/><circle cx="33.5" cy="39" r="10" fill="#fff"/><path d="M20 67c1-11 6-17 13.5-17S46 56 47 67" fill="#fff"/><path d="M60 34h21M60 47h21M60 60h16M60 73h12" stroke="#6f7f9a" stroke-width="4" stroke-linecap="round"/><circle cx="77" cy="24" r="4" fill="#35a2f7"/>');
+ICONS.gemini=svg('#f7f8fc','<defs><linearGradient id="geminiStar" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4285f4"/><stop offset=".32" stop-color="#8e63e9"/><stop offset=".64" stop-color="#d56acb"/><stop offset="1" stop-color="#f5ad68"/></linearGradient><radialGradient id="geminiGlow"><stop stop-color="#dce8ff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect x="7" y="7" width="86" height="86" rx="25" fill="#f7f8fc"/><circle cx="50" cy="50" r="37" fill="url(#geminiGlow)"/><path d="M50 15c4 18 12 26 35 35-23 4-31 12-35 35-4-23-12-31-35-35 23-9 31-17 35-35z" fill="url(#geminiStar)"/><path d="M77 17l2.6 7.4L87 27l-7.4 2.6L77 37l-2.6-7.4L67 27l7.4-2.6z" fill="#8f8bf2"/><circle cx="24" cy="72" r="3" fill="#73a9f5"/>');
+ICONS.youtube_music=svg('#fff','<defs><linearGradient id="ytmRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4f58"/><stop offset=".55" stop-color="#ed1c35"/><stop offset="1" stop-color="#bd0924"/></linearGradient><filter id="ytmShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/><feOffset dy="2" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect x="7" y="7" width="86" height="86" rx="24" fill="#fff"/><circle cx="50" cy="50" r="34" fill="url(#ytmRed)" filter="url(#ytmShadow)"/><path d="M44 34.5c-2-1.2-4.5.2-4.5 2.6v25.8c0 2.4 2.5 3.8 4.5 2.6l21-12.9c1.9-1.2 1.9-4 0-5.2z" fill="#fff"/><circle cx="25" cy="24" r="2" fill="#ed1c35" opacity=".35"/>');
+
 var APPS={
+ phone:['Telefone','#22bd75'],messages:['Mensagens','#3989f5'],camera:['Câmera','#545d6b'],
  playstore:['Play Store','#fff'],youtube:['YouTube','#fff'],spotify:['Spotify','#0b0d0f'],tiktok:['TikTok','#090a0f'],
  files:['Meus arquivos','#f4f8ff'],settings:['Ajustes','#303a4b'],brave:['Brave','#fff'],chatgpt:['ChatGPT','#f5f5f4'],pinterest:['Pinterest','#e60023'],
+ contacts:['Contatos','#f7f9ff'],gemini:['Gemini','#f7f8fc'],youtube_music:['YouTube Music','#fff'],
  telegramx:['Telegram X','#fff'],claude:['Claude','#dc8068'],instagram:['Instagram','#d52d82'],whatsapp:['WhatsApp','#16a957'],
  maps:['Maps','#f6f7f8'],gmail:['Gmail','#fff'],drive:['Drive','#fff'],calendar:['Agenda','#fff'],chrome:['Chrome','#fff'],
  notes:['Notas','#f5c84c'],stopwatch:['Relógio','#17191d'],photos:['Fotos','#fff']
@@ -1760,19 +1792,19 @@ function refreshCalendarDay(){
 setInterval(refreshCalendarDay,60000);
 document.addEventListener('visibilitychange',refreshCalendarDay);
 function appHTML(id,digit,label){if(!APPS[id])return '';return '<button class="app" type="button" data-id="'+id+'"'+(digit?' data-digit="'+digit+'"':'')+' aria-label="'+esc(APPS[id][0])+'">'+iconHTML(id)+(label===false?'':'<span class="app-label">'+esc(APPS[id][0])+'</span>')+'</button>'}
-var NUMBER_PAGE_1=['playstore','youtube','spotify','tiktok','files','settings','brave','chatgpt','pinterest'];
-var NUMBER_PAGE_2=['telegramx','claude','instagram','whatsapp','maps','gmail','drive','calendar','chrome'];
+var NUMBER_PAGE_1=['phone','messages','camera','playstore','youtube','spotify','tiktok','files','settings','brave','chatgpt','pinterest'];
+var NUMBER_PAGE_2=['contacts','gemini','youtube_music','telegramx','claude','instagram','whatsapp','maps','gmail','drive','calendar','chrome'];
 var PAGES=[];
 var HOME_DOCK=['photos'];
 function buildPages(){
  // Grade fixa original: os aplicativos não podem ser arrastados ou reordenados.
- PAGES=[NUMBER_PAGE_1.slice(0,9),NUMBER_PAGE_2.slice(0,9),['notes','stopwatch']];
+ PAGES=[NUMBER_PAGE_1.slice(),NUMBER_PAGE_2.slice(),['notes','stopwatch']];
  HOME_DOCK=['photos'];
 }
 function renderHome(){
  buildPages();
  var searchWidget='<div class="searchbar" id="searchbar"><svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2l6.4 5C41 35.8 43.6 30.7 43.6 24.5z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.4-4.9l-6.4-5c-1.8 1.2-4.1 1.9-7 1.9-5.4 0-10-3.6-11.6-8.6l-6.6 5.1C9.2 39.4 16 44 24 44z"/><path fill="#FBBC05" d="M12.4 27.4a12 12 0 0 1 0-6.8l-6.6-5.1a20 20 0 0 0 0 17z"/><path fill="#EA4335" d="M24 11.9c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6.1 29.5 4 24 4 16 4 9.2 8.6 5.8 15.5l6.6 5.1c1.6-5.1 6.2-8.7 11.6-8.7z"/></svg><input id="homeSearch" type="search" placeholder="" autocomplete="off" aria-label="Pesquisar"><div class="search-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg></div></div>';
- $track.innerHTML=PAGES.map(function(ids,pi){return '<div class="page" data-page="'+pi+'">'+(pi===0?searchWidget:'')+ids.map(function(id,i){var digit=i<9?i+1:0;return appHTML(id,digit,true)}).join('')+'</div>'}).join('');
+ $track.innerHTML=PAGES.map(function(ids,pi){return '<div class="page" data-page="'+pi+'">'+(pi===0?searchWidget:'')+ids.map(function(id,i){var digit=i<3?0:i-2;return appHTML(id,digit,true)}).join('')+'</div>'}).join('');
  $dots.innerHTML=PAGES.map(function(_,i){return '<button type="button" aria-label="Página '+(i+1)+'" data-page-to="'+i+'" class="'+(i===S.page?'active':'')+'"></button>'}).join('');
  $dock.innerHTML=HOME_DOCK.map(function(id){return appHTML(id,0,false)}).join('');
  setPage(Math.min(S.page,PAGES.length-1),false);
