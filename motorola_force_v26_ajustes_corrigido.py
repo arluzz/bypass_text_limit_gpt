@@ -547,14 +547,18 @@ button{border:0;cursor:pointer}
 .photos-chip svg{width:21px;height:21px;flex:none;fill:none;stroke:#e4e5e8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .photos-chip-thumb{width:32px;height:32px;flex:none;border-radius:50%;object-fit:cover;background:#292b30}
 .photos-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* Microtransição do conteúdo: a moldura e a navegação permanecem imóveis. */
+/* Troca de aba: somente o conteúdo sobe suavemente; navegação fica imóvel. */
 .photos-content{
  flex:1;min-height:0;overflow:auto;padding:7px 19px 18px;scrollbar-width:none;
- animation:photosContentSettle .17s cubic-bezier(.2,.7,.25,1) both;
+ animation:photosContentRise .21s cubic-bezier(.2,.72,.25,1) both;
 }
-@keyframes photosContentSettle{
- from{opacity:.82;transform:translate3d(0,4px,0)}
+@keyframes photosContentRise{
+ from{opacity:0;transform:translate3d(0,10px,0)}
  to{opacity:1;transform:translate3d(0,0,0)}
+}
+/* Os quatro atalhos inferiores nunca participam das transições de conteúdo. */
+.photos-nav,.photos-nav button,.photos-nav .photos-nav-icon{
+ animation:none!important;transition:none!important;transform:none!important;
 }
 .photos-content::-webkit-scrollbar{display:none}
 .photos-albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:27px;align-content:start}
@@ -878,6 +882,14 @@ button{border:0;cursor:pointer}
 /* A entrada inicial do app já é feita pelo splash; manter a tela estável
    ao trocar de álbum/aba evita recriar a página com um salto de escala/posição. */
 .photos-app{animation:none!important;will-change:auto}
+.photos-album.album-pull-aside{
+ animation:photosAlbumPullAside .19s cubic-bezier(.22,.72,.24,1) both;
+ pointer-events:none!important;
+}
+@keyframes photosAlbumPullAside{
+ from{opacity:1;transform:translate3d(0,0,0)}
+ to{opacity:0;transform:translate3d(-46px,0,0)}
+}
 .photos-album.photo-tile .photos-album-cover{border-radius:3px;aspect-ratio:1/1;background:#202124;overflow:hidden}
 .photos-album.photo-tile .photos-album-cover img{transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
 .photos-album.photo-tile:active .photos-album-cover img{transform:scale(.97);opacity:.88}
@@ -1605,7 +1617,7 @@ var photosViewerIndex=-1,photoSwipe=null,photoAnimationTimer=null;
 var appLaunchSeenMemory={};
 var $home=$('#home'),$pager=$('#pager'),$track=$('#track'),$overlay=$('#overlay'),$dots=$('#dots'),$wallpaper=$('.wallpaper'),$dock=$('#homeDock');
 var drag=null,suppressClick=false,toastTimer=null,snackTimer=null,blankTapCount=0,blankTapTimer=null,wallpaperPicker=$('#wallpaperPicker');
-var photosPicker=$('#photosPicker'),photoLibrary=[],photosPickerRequested=false,photosTab='albums',photosAlbumFilter=null,photosSearchMatches=null;
+var photosPicker=$('#photosPicker'),photoLibrary=[],photosPickerRequested=false,photosTab='albums',photosAlbumFilter=null,photosSearchMatches=null,photosTransitioning=false;
 var P_OA='M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zM9.404 10.498l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z';
 function svg(bg,body){return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="24" fill="'+bg+'"/>'+body+'</svg>'}
 var ICONS={
@@ -1889,6 +1901,29 @@ function renderPhotos(){
   $overlay.appendChild(launchSplash);
   var photosRoot=$('.photos-app',$overlay);
   if(photosRoot){photosRoot.classList.add('app-launch-underlay');if(launchSplash.classList.contains('is-leaving'))photosRoot.classList.add('app-launch-ready');}
+ }
+}
+function openPhotoAlbumFromCard(button){
+ if(photosTransitioning||!button)return;
+ var albumName=button.dataset.album;
+ if(!albumName)return;
+ photosTransitioning=true;
+ var finished=false;
+ function showAlbumPhotos(){
+  if(finished)return;finished=true;
+  photosAlbumFilter=albumName;photosTab='photos';photosSearchMatches=null;
+  photosTransitioning=false;renderPhotos();
+ }
+ if(typeof button.animate==='function'){
+  var motion=button.animate([
+   {transform:'translate3d(0,0,0)',opacity:1},
+   {transform:'translate3d(-46px,0,0)',opacity:0}
+  ],{duration:190,easing:'cubic-bezier(.22,.72,.24,1)',fill:'forwards'});
+  motion.onfinish=showAlbumPhotos;
+  motion.oncancel=function(){if(!finished)showAlbumPhotos();};
+ }else{
+  button.classList.add('album-pull-aside');
+  setTimeout(showAlbumPhotos,190);
  }
 }
 function photoIndicesForCurrentView(){
@@ -2621,10 +2656,11 @@ $overlay.addEventListener('click',function(e){
  if(menuLayer&&e.target===menuLayer){menuLayer.remove();return;}
  var b=e.target.closest('[data-action]');if(!b)return;
  var a=b.dataset.action;
+ if(photosTransitioning&&a!=='close')return;
  if(a==='close')closeApp();
  else if(a==='photos-pick'){photosPicker.click()}
  else if(a==='photos-tab'){photosTab=b.dataset.tab;photosAlbumFilter=null;photosSearchMatches=null;renderPhotos()}
- else if(a==='photos-album'){photosAlbumFilter=b.dataset.album;photosTab='photos';photosSearchMatches=null;renderPhotos()}
+ else if(a==='photos-album'){openPhotoAlbumFromCard(b)}
  else if(a==='photos-shortcut'){var shortcut=b.dataset.shortcut;if(shortcut==='Pins'||shortcut==='Capturas de tela'||shortcut==='Favoritos'||shortcut==='Lixeira'){photosAlbumFilter=shortcut==='Capturas de tela'?'Screenshots':shortcut;photosTab='photos';renderPhotos()}else showToast(shortcut+' vazio nesta demonstração')}
  else if(a==='photos-notifications'){showToast('Nenhuma notificação')}
  else if(a==='photos-profile'){showToast('Conta local')}
